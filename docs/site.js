@@ -18,6 +18,7 @@ const SITE_DEMOS = [
   { dir: 'demorig', label: '2D Rig' },
   { dir: 'demo3d', label: 'Graphics3D' },
   { dir: 'shader3d', label: 'Shaders' },
+  { dir: 'depth3d', label: 'Depth' },
   { dir: 'grassland3d', label: 'Grassland3D' },
 ];
 

@@ -1,0 +1,7 @@
+# The shaders of every pixel (../../app/shading.cpp) and their constants in
+# internal RAM: flash is read through a small cache, which the shaders, the
+# renderer and the 2D library would take turns in at every pixel.
+[mapping:depth3d]
+archive: libmain.a
+entries:
+    shading (noflash)

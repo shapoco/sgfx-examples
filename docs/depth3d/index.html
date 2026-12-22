@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJ53WNQ22G"></script>
+<script>
+  var remoteHost = window.location.hostname;
+  if (remoteHost == "localhost") {
+    console.log(`Google Analytics disabled on: '${remoteHost}'`);
+  }
+  else {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KJ53WNQ22G');
+  }
+</script>
+
+<title>ShapoGFX depth3d</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../image/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ShapoGFX">
+<meta property="og:title" content="ShapoGFX depth3d">
+<meta property="og:description" content="Fog, shadow maps and depth of field from the depth of a software 3D renderer for embedded systems, running in WebAssembly.">
+<meta property="og:url" content="https://shapoco.github.io/sgfx-examples/depth3d/">
+<meta property="og:image" content="https://shapoco.github.io/sgfx-examples/image/ogp.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="450">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shapoco.github.io/sgfx-examples/image/ogp.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<canvas id="screen"></canvas>
+<div id="status">Loading...</div>
+<div class="description">
+  <p>Standing stones on a moor under a low sun, drawn by <a href="https://shapoco.github.io/shapo-gfx/ref/gfx3d/graphics3d.html">Graphics3D</a> without a depth buffer: the shadows come from a depth map drawn from the sun while the scene is built, read by <a href="https://shapoco.github.io/shapo-gfx/ref/gfx3d/shader.html">custom shaders</a>; the haze is the renderer's fog; the blur away from the center of the ring is a depth of field computed from the depth the renderer writes along with the picture.</p>
+  <p>The buttons switch the three on and off: FOG, SHADOW and DOF. Drag the scene to turn the camera around the stones and up or down; drag the arrow in the upper right corner (the sun's light seen from above) to move the sun.</p>
+  <p>Other sizes can be given in the URL as <code>?screen=WxH</code>. The source of this demo: <a href="https://github.com/shapoco/sgfx-examples/tree/main/demo/depth3d">demo/depth3d</a> in sgfx-examples.</p>
+</div>
+</div>
+<script src="../site.js"></script>
+<script src="../viewer.js"></script>
+<script>
+  buildDemoPage({ demo: 'depth3d', sizes: ['480x270', '320x240', '960x540'] });
+  startDemoViewer({ wasm: 'depth3d.wasm', screenQuery: true, pointer: true });
+</script>
+</body>
+</html>
