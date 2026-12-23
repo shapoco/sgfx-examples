@@ -8,6 +8,7 @@ Live demos in the browser: [Graphics2D](https://shapoco.github.io/sgfx-examples/
 [Graphics3D](https://shapoco.github.io/sgfx-examples/demo3d/),
 [Shaders](https://shapoco.github.io/sgfx-examples/shader3d/),
 [Depth](https://shapoco.github.io/sgfx-examples/depth3d/),
+[3D Rig](https://shapoco.github.io/sgfx-examples/rig3d/),
 [Grassland3D](https://shapoco.github.io/sgfx-examples/grassland3d/).
 
 ## Starters
@@ -58,6 +59,7 @@ starter of that board in place.
 | [demo/demo3d](demo/demo3d/) | Four 3D scenes shown in turn | CoreP4X, CoreS3, CYD, RP2350-Touch-LCD-2, PicoSystem |
 | [demo/shader3d](demo/shader3d/) | Custom shaders on a cube, a sphere and a torus | CoreP4X, CoreS3, CYD, RP2350-Touch-LCD-2 |
 | [demo/depth3d](demo/depth3d/) | Standing stones in haze and long shadows: fog, shadow map, depth of field | CoreP4X, CoreS3, CYD, RP2350-Touch-LCD-2 |
+| [demo/rig3d](demo/rig3d/) | A cat that walks, runs and jumps onto boxes where you tap: skinning and glTF animations | CoreP4X, CoreS3, CYD, RP2350-Touch-LCD-2 |
 | [demo/grassland3d](demo/grassland3d/) | A grassland under a summer sky | CoreP4X, CoreS3 |
 
 ```sh

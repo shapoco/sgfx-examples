@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJ53WNQ22G"></script>
+<script>
+  var remoteHost = window.location.hostname;
+  if (remoteHost == "localhost") {
+    console.log(`Google Analytics disabled on: '${remoteHost}'`);
+  }
+  else {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KJ53WNQ22G');
+  }
+</script>
+
+<title>ShapoGFX rig3d</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../image/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ShapoGFX">
+<meta property="og:title" content="ShapoGFX rig3d">
+<meta property="og:description" content="A skinned, animated cat that walks, runs and jumps where it is told, drawn by a software 3D renderer for embedded systems, running in WebAssembly.">
+<meta property="og:url" content="https://shapoco.github.io/sgfx-examples/rig3d/">
+<meta property="og:image" content="https://shapoco.github.io/sgfx-examples/image/ogp.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="450">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shapoco.github.io/sgfx-examples/image/ogp.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<canvas id="screen"></canvas>
+<div id="status">Loading...</div>
+<div class="description">
+  <p>A low-poly cat drawn by <a href="https://shapoco.github.io/shapo-gfx/ref/gfx3d/graphics3d.html">Graphics3D</a> as a skinned mesh: <a href="https://shapoco.github.io/shapo-gfx/ref/gfx3d/rig.html">gfx3d::rig</a> poses its skeleton from the motions of its glTF file (idle, walk, run, jump, air, land, drop), converted to C++ by gltf2cpp, and crossfades them; the renderer bends the mesh by the joints on its own. Where the cat turns, its spine and tail are bent by code, and it turns on the spot only when something is in the way.</p>
+  <p>Tap the floor or the top of a box to send the cat there; double tap to make it run. It jumps onto a box from the floor and down from a box to the floor, and over a box that stands between it and where it goes. Drag to turn the camera. Left alone, the cat wanders about by itself.</p>
+  <p>Other sizes can be given in the URL as <code>?screen=WxH</code>. The source of this demo: <a href="https://github.com/shapoco/sgfx-examples/tree/main/demo/rig3d">demo/rig3d</a> in sgfx-examples.</p>
+</div>
+</div>
+<script src="../site.js"></script>
+<script src="../viewer.js"></script>
+<script>
+  buildDemoPage({ demo: 'rig3d', sizes: ['480x270', '320x240', '960x540'] });
+  startDemoViewer({ wasm: 'rig3d.wasm', screenQuery: true, pointer: true });
+</script>
+</body>
+</html>
