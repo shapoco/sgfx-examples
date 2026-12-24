@@ -31,7 +31,7 @@ strips).
 An umbrella plant in a terracotta pot on the sill of a white wooden window, between
 lace curtains that a breeze moves, the garden beyond out of focus, drops of water
 glittering on the leaves; the camera pans slowly (three takes). About 580 triangles
-and lines, 41 KB of constant data (11 KB of it the lace) and 56 KB of the arena.
+and lines, 40 KB of constant data (11 KB of it the lace) and 56 KB of the arena.
 
 - Garden: a 64 x 32 texture on three large quads, enlarged by a span shader that
   blends the texels every 8 pixels and dithers; spots of light out of focus are
@@ -126,7 +126,7 @@ drizzle falls, seen only in the light of the lamps, signs and windows, and the w
 the street's sunken middle mirrors the towers and the lights. The far end of the street
 fades into the haze. The camera walks down the street, looks down at the water and up
 to the towers, or crosses the street (three takes). About 460 to 780 triangles (some of
-them lines and points), 39 KB of constant data and 54 to 84 KB of the arena.
+them lines and points), 38 KB of constant data and 54 to 84 KB of the arena.
 
 - Two depth ranges: the overcast and the towers are drawn with a projection of 40 m
   to 40 km, in layers before those of the street, which has one of 0.3 m to 2 km
@@ -199,7 +199,7 @@ arowana that swims slowly round; the rows of lights in the ceiling of the room b
 the camera are mirrored on the front glass. The camera looks from the front and closes in, looks up
 at the tank from low to one side and zooms in slowly, or circles before it without
 ever seeing the pillar's back (three takes, mirrored left to right every other round).
-About 630 to 750 triangles (some of them lines), 124 KB of constant data (64 KB of it
+About 630 to 750 triangles (some of them lines), 123 KB of constant data (64 KB of it
 the fish's skin) and 66 to 81 KB of the arena.
 
 - No camera goes behind the tank, so the asset script drops every face that faces
@@ -289,9 +289,10 @@ the scenes (`DEMO3D_CODE_IN_RAM`) and the models of three scenes
 (`DEMO3D_MODELS_IN_RAM`: read through the 16 KB XIP cache for every pixel, the lace,
 then a texture, took a quarter of the frame); the arowana tank's code runs from RAM but
 its 115 KB of constant data stays in flash (in RAM it left the heap 40 KB, too little
-for two 80-row strips, and the board reset over and over). Measured on 2026-12-19 over
-the tour of the scenes: 34 to 38 fps (plant by the window), 31 to 34 fps (snowy
-mountain), 29 to 33 fps (nightmare city), 35 to 36 fps (arowana tank).
+for two 80-row strips, and the board reset over and over). Measured on
+2026-12-24, each scene held at its first take (`show N`): 36.7 fps (plant by the
+window), 35.7 fps (snowy mountain), 32.1 fps (nightmare city), 35.7 fps (arowana
+tank).
 
 ## Cheap Yellow Display
 
@@ -310,9 +311,10 @@ otherwise unused, all but 3 KB; what the nightmare city calls once a showing or 
 frame, `start()`, `build()` and `lights()`, stays in flash): from flash it shared the
 32 KB cache with the textures, and a frame took half as long again (13 to 18 fps; the
 scene's build 24 ms instead of 10).
-Measured on 2026-12-18 (the port in ShapoGFX 1.26.0, before it moved here; this project was built but not run): 20.5 to 25 fps (plant by the window), 20.5 to 23 fps (snowy
-mountain), 17.5 to 20 fps (nightmare city), 24.5 to 27 fps (arowana tank, whose code
-stays in flash: the IRAM is full), 111 KB of the heap left (about 48 KB with the two
+Measured on 2026-12-24, each scene held at its first take: 21.6 fps (plant by the
+window), 21.5 fps (snowy mountain), 19.5 fps (nightmare city), 26.5 fps (arowana tank,
+whose code stays in flash: the IRAM is full); no triangle or span dropped. On
+2026-12-18 (the port in ShapoGFX 1.26.0) 111 KB of the heap were left (about 48 KB with the two
 80-row strips, at the same frame rates within 3%).
 
 ## Pimoroni PicoSystem
@@ -342,14 +344,14 @@ ESP32-S3 at 240 MHz, 320 x 240 SPI panel, touch. Both cores draw with a render
 context each, in strips of 16 rows through `app::draw()` (the board takes its strips
 from buffers of its own: no stream); the arena (104 KB) is in internal RAM, the
 meshes and textures are read from flash, the renderer's scanline loop runs from
-internal RAM. Measured on 2026-12-20, each scene held at its first take (`show N`):
-24.6 fps (plant by the window), 22.7 fps (snowy mountain), 24.6 fps (nightmare
+internal RAM. Measured on 2026-12-24, each scene held at its first take (`show N`):
+24.7 fps (plant by the window), 23.8 fps (snowy mountain), 23.1 fps (nightmare
 city), 24.9 fps (arowana tank); no triangle or span dropped.
 
 ## M5Stack CoreP4X
 
 ESP32-P4 at 400 MHz, the whole 480 x 480 panel (the scenes take the screen's aspect
 as it is), touch. Both cores draw with a render context each, in strips of 40 rows
-through `app::draw()`. Measured on 2026-12-20, each scene held at its first take:
-29.0 fps (plant by the window), 25.3 fps (snowy mountain), 24.7 fps (nightmare
-city), 30.5 fps (arowana tank); no triangle or span dropped.
+through `app::draw()`. Measured on 2026-12-24, each scene held at its first take:
+28.6 fps (plant by the window), 25.6 fps (snowy mountain), 23.6 fps (nightmare
+city), 30.7 fps (arowana tank); no triangle or span dropped.
