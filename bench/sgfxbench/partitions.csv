@@ -1,0 +1,6 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+nvs,      data, nvs,     ,        0x6000,
+phy_init, data, phy,     ,        0x1000,
+factory,  app,  factory, ,        1500K,
+# The large texture, read through esp_partition_mmap() (port/port_esp.cpp)
+texture,  data, 0x40,    ,        512K,

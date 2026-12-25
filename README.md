@@ -81,6 +81,10 @@ Finished applications.
 
 `example/assets/` holds their source assets.
 
+## Benchmark
+
+[bench/sgfxbench](bench/sgfxbench/) (SgfxBench) measures the 3D renderer on a board: triangle throughput, fill rate, setup and scan conversion rates, by kind of shading and by where the arena and the texture are. It runs on the CoreP4X, CoreS3, CYD and RP2350-Touch-LCD-2: `./run.sh bench sgfxbench cyd`. Its README has the results.
+
 ## Tools
 
 `tools/ports.py` (Linux and WSL, Python 3 alone) tells which board is on which serial port, from the USB IDs and serial numbers in sysfs, without opening a port:

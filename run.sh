@@ -4,6 +4,7 @@
 #   ./run.sh DEMO BOARD [PORT_NAME]      demo/DEMO/BOARD   (./run.sh shader3d m5corep4x)
 #   ./run.sh starter BOARD [PORT_NAME]   starter/BOARD
 #   ./run.sh example NAME [PORT_NAME]    example/NAME      (./run.sh example meow-m5cores3)
+#   ./run.sh bench NAME BOARD [PORT_NAME]  bench/NAME/BOARD  (./run.sh bench sgfxbench cyd)
 #
 # PORT_NAME is a name `tools/ports.py find` takes. By default it is the board
 # (BOARD, or what follows the last "-" of an example's name) if the table of
@@ -17,12 +18,13 @@ REPO_DIR="$(dirname "$(realpath "$0")")"
 PORTS="${REPO_DIR}/tools/ports.py"
 
 if [ $# -lt 2 ]; then
-  sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 1
 fi
 case "$1" in
   starter) dir="starter/$2"; board="$2" ;;
   example) dir="example/$2"; board="${2##*-}" ;;
+  bench) dir="bench/$2/${3:?no BOARD}"; board="$3"; shift ;;
   *) dir="demo/$1/$2"; board="$2" ;;
 esac
 if [ ! -x "${REPO_DIR}/${dir}/run.sh" ]; then

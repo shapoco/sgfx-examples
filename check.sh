@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds everything that needs no board: the previews of all starters and
-# demos, and their web builds when Emscripten (emcc) is installed. Run it
+# Builds everything that needs no board: the previews of all starters,
+# demos and benchmarks, and their web builds when Emscripten (emcc) is installed. Run it
 # after a change of the library's API or of starter/common/.
 #
 #   ./check.sh            # previews (and web builds) of everything
@@ -14,7 +14,7 @@ command -v emcc > /dev/null || web=
 failed=()
 starter/sync.sh --check || failed+=("starter/sync.sh --check")
 out=$(mktemp -d)
-for dir in starter/*/ demo/*/; do
+for dir in starter/*/ demo/*/ bench/*/; do
   [ -f "$dir/host/CMakeLists.txt" ] || continue
   dir="${dir%/}"
   [ -x "$dir/preview.sh" ] || continue
