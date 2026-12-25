@@ -85,7 +85,8 @@ of ShapoGFX.
 two cores. It draws from the atlas (`rgb_chan.hpp`), whose power-of-two stride lets the
 turned parts take the interpolator path (a little faster than the per-image textures
 there, 28.6 against 28.0 fps; `./build.sh -DDEMORIG_ATLAS=OFF` builds it from
-`rgb_chan_sep.hpp` instead). Measured on 2026-12-19: 25.4 to 27.0 fps.
+`rgb_chan_sep.hpp` instead). Measured on 2026-12-25 (ShapoGFX
+1.31.0): 25.4 to 26.6 fps.
 
 ## M5Stack CoreS3 and Tab5
 
@@ -95,6 +96,6 @@ free, into buffers in internal RAM: a strip is drawn while the previous one goes
 SPI DMA (the CoreS3) or the PPA (the Tab5). They draw from the per-image textures
 (`rgb_chan_sep.hpp`): the parts come from flash through the cache, and the padding of
 the atlas rows would cost a third more cache lines per frame (rgb_chan: 5133 lines of
-64 bytes against 3464). Measured on 2026-12-19 on the CoreS3: 30.4 to 31.2 fps (the
+64 bytes against 3464). Measured on 2026-12-25 on the CoreS3 (ShapoGFX 1.31.0): 30.6 to 31.1 fps (the
 port in ShapoGFX 1.26.0, strips of 60 rows split between the cores: 29.4 to 32.2). The
 Tab5 project was built but not run.

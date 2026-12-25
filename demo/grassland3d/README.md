@@ -244,9 +244,8 @@ cost the same as internal RAM here), the code runs from flash (QIO, 80 MHz) and
 PSRAM (XIP), and the number of layers of the grass adapts to a budget of 1/20 s.
 The serial console gets, every 2 seconds, the frame rate, the detail of the grass and
 the triangle and span counts, and every 5 seconds the board's times per frame.
-Measured on 2026-12-19 over the tour: 24 to 27 fps where grass or trees fill the
-picture, 38 to 56 fps in the open views (the same as the port in ShapoGFX 1.26.0,
-within 1 fps).
+Measured on 2026-12-25 (ShapoGFX 1.31.0) over one shot of each subject (`subject N`):
+18 to 26 fps where grass or trees fill the picture, 30 to 45 fps in the open views.
 
 ## M5Stack CoreS3
 
@@ -258,6 +257,6 @@ buffers (`APP_CONFIG_RESERVED_BYTES`, `APP_CONFIG_RESERVED_BLOCKS`): after them 
 second one no longer fits in internal RAM, and in PSRAM it cost 1 to 2 fps. The terrain
 has a quarter of the triangles (`GRASSLAND3D_TERRAIN_CELLS=8`): small ones cut the rows
 of the grass into short spans, whose preparation outweighed the marching. Measured on
-2026-12-19 over the tour: 22 to 25 fps with grass or trees filling the picture, 28 to
-32 fps in the open views (the same as the port in ShapoGFX 1.26.0); about 7 s to
+2026-12-25 (ShapoGFX 1.31.0) over one shot of each subject (`subject N`): 22 to 28 fps
+with grass or trees filling the picture, 30 to 32 fps in the open views; about 7 s to
 start.

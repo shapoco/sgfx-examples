@@ -112,24 +112,24 @@ field's working memory.
 
 ## Measured
 
-Frames per second on 2026-12-22, the scene held at 20 seconds (`hold 20`), with
-nothing, each feature alone and all three:
+Frames per second on 2026-12-25 (ShapoGFX 1.31.0), the scene held at 20 seconds
+(`hold 20`), with nothing, each feature alone and all three:
 
 | Board | Screen | None | Fog | Shadow | DOF | All |
 |---|---|---|---|---|---|---|
-| M5Stack CoreP4X | 480 x 480 | 32.8 | 25.5 | 19.2 | 22.6 | 13.8 |
-| M5Stack CoreS3 | 320 x 240 | 22.2 | 20.7 | 14.8 | 18.6 | 11.0 |
-| Cheap Yellow Display | 320 x 240 | 19.1 | 17.0 | 12.8 | 14.5 | 8.8 |
-| RP2350-Touch-LCD-2 | 320 x 240 | 24.2 | 22.0 | 16.9 | 20.3 | 12.4 |
+| M5Stack CoreP4X | 480 x 480 | 31.2 | 24.6 | 17.7 | 23.0 | 12.6 |
+| M5Stack CoreS3 | 320 x 240 | 22.4 | 20.6 | 14.2 | 19.1 | 10.7 |
+| Cheap Yellow Display | 320 x 240 | 18.8 | 16.6 | 11.7 | 14.3 | 8.2 |
+| RP2350-Touch-LCD-2 | 320 x 240 | 24.6 | 22.4 | 16.4 | 20.2 | 11.9 |
 
-On the CoreP4X the depth of field's margins and depth output take 3 ms of a frame, its
-filter 12 ms. The boards with short strips pay more
+On the CoreP4X the depth of field's margins and depth output took 3 ms of a frame, its
+filter 12 ms (2026-12-22). The boards with short strips pay more
 for the margins (rendered twice: once more for the strip above or below).
 
 The shadows cost in two places: `update()`, which draws the stones into the map on one
-core (about 4 ms on the CoreP4X and the RP2350, 6 ms on the CYD, 9 ms on the CoreS3,
-whose map is in PSRAM), and the span shaders, which walk the map. On the CoreS3 and the
-CYD `update()` itself (the vertex stage of 1100 triangles) takes 14.5 ms of a frame.
+core (about 4 ms on the RP2350, 5 ms on the CoreP4X, 7 ms on the CYD, 9.5 ms on the
+CoreS3, whose map is in PSRAM), and the span shaders, which walk the map. On the CoreS3 and the
+CYD `update()` itself (the vertex stage of 1100 triangles) takes 14 ms of a frame.
 
 ## Waveshare RP2350-Touch-LCD-2
 

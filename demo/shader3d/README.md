@@ -76,9 +76,10 @@ arena and the pool of the models).
 
 320 x 240 in landscape: two strips of 32 rows that take turns, both cores taking turns
 at 4 rows of a strip (`APP_CONFIG_TURN_ROWS 4`). The code of the renderer and of the
-shaders is in RAM (`SHADER3D_CODE_IN_RAM`, on by default). Measured on 2026-12-20: 33.2
-fps with the model and the shader it starts with (sphere, water), 20.8 fps on the
-slowest, grass on the torus (with the whole screen in every frame 24.1 and 17.0 fps).
+shaders is in RAM (`SHADER3D_CODE_IN_RAM`, on by default). Measured on 2026-12-25
+(ShapoGFX 1.31.0): 31.4 fps with the model and the shader it starts with (sphere,
+water), 20.1 fps on the slowest, grass on the torus. On 2026-12-20 these were 33.2 and
+20.8 fps, and 24.1 and 17.0 fps with the whole screen in every frame.
 
 ## Cheap Yellow Display
 
@@ -89,9 +90,10 @@ rows go out by SPI DMA at 40 MHz while the next one is drawn, both cores taking 
 4 rows of it. The FPU of the ESP32 has no division or root, only first approximations of
 them, which `inverse()` and `inverseSqrt()` refine (`app/common.hpp`). The demo's memory
 is two blocks, 132 KB (what the largest piece of RAM that the strips leave takes) and
-52 KB. Measured on 2026-12-20: 27.2 fps with the model and the shader it starts with
-(sphere, water), 16.3 fps on the slowest, grass on the torus (with the whole screen in
-every frame 20.1 and 13.6 fps). The
+52 KB. Measured on 2026-12-25 (ShapoGFX 1.31.0): 26.7 fps with the model and the shader
+it starts with (sphere, water), 15.7 fps on the slowest, grass on the torus. On
+2026-12-20 these were 27.2 and 16.3 fps, and 20.1 and 13.6 fps with the whole screen in
+every frame. The
 noise and the tables of the shaders are kept in internal RAM (`cyd/main/linker.lf`):
 in flash they can push a shader out of the cache at every pixel, which made a frame
 ten times as long.
@@ -103,11 +105,12 @@ each, in strips of 16 rows. The demo's memory is two blocks: 112 KB in internal 
 (the arena, the mesh and the noise) and 64 KB, which goes to PSRAM (the tiles of the
 buttons); all in PSRAM, the frame took 2% longer. The noise and the tables are in
 internal RAM as on the CYD (`m5cores3/main/linker.lf`: 2 to 8% faster), and so is the
-renderer's scanline loop. Measured on 2026-12-20 on the sphere: none 81.5, water 28.2,
-ice 26.0, rock 34.8, metal 40.3, grass 22.0, scales 35.3, lava 36.1, toon 58.9, wood
-38.4 fps; grass on the torus 16.7 fps. With the whole screen in every frame (sending it
-over SPI caps that at about 30 fps) water was 21.8 fps, and grass on the torus 13.9 fps
-(measured back to back).
+renderer's scanline loop. Measured on 2026-12-25 (ShapoGFX 1.31.0) on the
+sphere: none 81.2, water 27.9, ice 25.6, rock 34.7, metal 39.1, grass 22.0, scales 35.0,
+lava 34.7, toon 55.2, wood 37.5 fps; grass on the torus 16.3 fps. With the whole screen
+in every frame (sending it over SPI caps that at about 30 fps) water was 21.8 fps
+instead of 28.2, and grass on the torus 13.9 instead of 16.7 (measured back to back on
+2026-12-20).
 
 ## M5Stack CoreP4X
 
@@ -126,8 +129,8 @@ while the instructions after it go on. The picture being 400 rows or more, the s
 shaders shade every other pixel and take the mean of the two neighbors for the pixels
 between (`Uniforms::sparse`, on any platform, the browser too): 10 to 35% faster, with
 edges and blades of grass a little softer across; toon shades every pixel, being too
-cheap to gain. Measured on 2026-12-20 on the sphere: none 99, water 15.4, ice 14.3,
-rock 19.2, metal 23.4, grass 11.4, scales 21.3, lava 19.1, toon 45.6, wood 20.8 fps;
-grass on the torus 8.5 fps (with every pixel shaded: water 13.6, grass 8.5, torus 6.3;
-before the square of the model and `-ffast-math` too: none 81, water 12.6, grass 7.8,
+cheap to gain. Measured on 2026-12-25 (ShapoGFX 1.31.0) on the sphere: none 98, water
+15.4, ice 14.3, rock 19.2, metal 23.2, grass 11.3, scales 21.4, lava 18.8, toon 46.0,
+wood 20.6 fps; grass on the torus 8.5 fps (on 2026-12-20 with every pixel shaded: water
+13.6, grass 8.5, torus 6.3; before the square of the model and `-ffast-math` too: none 81, water 12.6, grass 7.8,
 toon 38.5, grass on the torus 5.3 fps).

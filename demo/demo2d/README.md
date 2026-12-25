@@ -40,4 +40,5 @@ starter of its board.
 320 x 240 in landscape, two strips of 60 rows that take turns, each split between the
 two cores (`STRIP_ROWS 60`, `APP_CONFIG_STRIPS 2`); the touch panel is not used
 (`APP_CONFIG_TOUCH 0`) and the frame rate is shown at the bottom left (`SHOW_FPS`).
-All code runs from flash. Measured on 2026-12-19: 42.3 fps.
+All code runs from flash. Measured on 2026-12-25
+(ShapoGFX 1.31.0): 42.4 fps.

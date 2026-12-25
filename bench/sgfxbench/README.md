@@ -78,78 +78,78 @@ pixel was drawn exactly once.
 
 ## Results
 
-ShapoGFX 1.30.1, measured on 2026-12-25. Two runs agreed to about 1%.
+ShapoGFX 1.31.0, measured on 2026-12-25. Two runs agreed to about 1%.
 
 ### CoreP4X (Arena in SRAM)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 61.6 | 120.3 | 1409.3 | 0.28 | 250 | 1251 | 1.72 |
-| Gouraud | 33.6 | 65.5 | 23.4 | 17.09 | 198 | 1000 | 1.80 |
-| Span shader | 21.5 | 42.0 | 17.8 | 22.47 | 163 | 545 | 1.84 |
-| Texture S | 29.0 | 56.7 | 28.4 | 14.10 | 167 | 737 | 1.80 |
-| Texture L | 18.8 | 36.7 | 14.7 | 27.13 | 163 | 766 | 1.41 |
+| Flat | 72.0 | 140.6 | 1261.3 | 0.32 | 251 | 1535 | 1.70 |
+| Gouraud | 36.4 | 71.0 | 23.3 | 17.14 | 197 | 1166 | 1.80 |
+| Span shader | 22.7 | 44.3 | 17.8 | 22.52 | 163 | 596 | 1.84 |
+| Texture S | 31.1 | 60.7 | 28.3 | 14.15 | 166 | 823 | 1.79 |
+| Texture L | 19.6 | 38.4 | 14.8 | 27.09 | 163 | 860 | 1.39 |
 
 ### CoreP4X (Arena in PSRAM)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 61.6 | 120.2 | 1409.2 | 0.28 | 251 | 1249 | 1.72 |
-| Gouraud | 33.6 | 65.7 | 23.4 | 17.09 | 197 | 1001 | 1.81 |
-| Span shader | 21.5 | 42.0 | 17.8 | 22.48 | 163 | 545 | 1.84 |
-| Texture S | 29.0 | 56.7 | 28.3 | 14.11 | 167 | 735 | 1.80 |
-| Texture L | 17.7 | 34.6 | 14.7 | 27.25 | 164 | 736 | 1.36 |
+| Flat | 72.1 | 140.8 | 1258.4 | 0.32 | 250 | 1534 | 1.70 |
+| Gouraud | 36.3 | 71.0 | 23.3 | 17.14 | 197 | 1166 | 1.81 |
+| Span shader | 22.7 | 44.3 | 17.8 | 22.52 | 163 | 596 | 1.84 |
+| Texture S | 31.1 | 60.6 | 28.3 | 14.15 | 167 | 823 | 1.79 |
+| Texture L | 18.4 | 36.0 | 14.7 | 27.23 | 163 | 821 | 1.34 |
 
 ### CoreS3 (Arena in SRAM)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 44.7 | 87.3 | 783.0 | 0.31 | 123 | 577 | 1.53 |
-| Gouraud | 29.8 | 58.2 | 14.9 | 16.13 | 99 | 452 | 1.59 |
-| Span shader | 21.8 | 42.7 | 10.4 | 23.02 | 81 | 318 | 1.61 |
-| Texture S | 27.0 | 52.7 | 19.8 | 12.12 | 82 | 391 | 1.57 |
-| Texture L | 23.0 | 44.9 | 11.5 | 20.82 | 81 | 393 | 1.46 |
+| Flat | 52.9 | 103.4 | 646.9 | 0.37 | 123 | 775 | 1.47 |
+| Gouraud | 33.3 | 65.0 | 14.8 | 16.19 | 98 | 565 | 1.56 |
+| Span shader | 23.6 | 46.1 | 10.4 | 23.08 | 81 | 369 | 1.59 |
+| Texture S | 29.8 | 58.2 | 19.7 | 12.19 | 82 | 472 | 1.54 |
+| Texture L | 25.0 | 48.8 | 11.5 | 20.89 | 81 | 474 | 1.43 |
 
 ### CoreS3 (Arena in PSRAM)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 44.5 | 86.9 | 783.2 | 0.31 | 123 | 577 | 1.53 |
-| Gouraud | 29.7 | 58.1 | 14.9 | 16.13 | 99 | 452 | 1.59 |
-| Span shader | 21.5 | 41.9 | 10.4 | 23.02 | 77 | 317 | 1.60 |
-| Texture S | 26.4 | 51.6 | 19.8 | 12.12 | 79 | 390 | 1.55 |
-| Texture L | 18.3 | 35.7 | 11.3 | 21.20 | 78 | 365 | 1.23 |
+| Flat | 52.8 | 103.2 | 647.6 | 0.37 | 123 | 775 | 1.46 |
+| Gouraud | 33.2 | 64.9 | 14.8 | 16.19 | 98 | 565 | 1.56 |
+| Span shader | 23.1 | 45.2 | 10.4 | 23.08 | 77 | 367 | 1.58 |
+| Texture S | 29.1 | 56.9 | 19.7 | 12.19 | 79 | 470 | 1.52 |
+| Texture L | 19.7 | 38.4 | 11.3 | 21.16 | 77 | 433 | 1.20 |
 
 ### Cheap Yellow Display (CYD)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 30.0 | 58.6 | 348.8 | 0.69 | 111 | 478 | 1.23 |
-| Gouraud | 24.0 | 46.9 | 14.9 | 16.13 | 89 | 382 | 1.45 |
-| Span shader | 18.2 | 35.6 | 9.9 | 24.23 | 73 | 276 | 1.52 |
-| Texture S | 22.4 | 43.7 | 19.8 | 12.13 | 74 | 342 | 1.45 |
-| Texture L | 16.5 | 32.3 | 7.8 | 30.69 | 73 | 340 | 1.27 |
+| Flat | 37.7 | 73.6 | 310.2 | 0.77 | 110 | 659 | 1.22 |
+| Gouraud | 27.8 | 54.3 | 14.8 | 16.21 | 88 | 486 | 1.45 |
+| Span shader | 20.3 | 39.6 | 9.9 | 24.32 | 72 | 326 | 1.52 |
+| Texture S | 24.9 | 48.7 | 19.6 | 12.21 | 74 | 424 | 1.41 |
+| Texture L | 18.8 | 36.8 | 7.8 | 30.77 | 72 | 421 | 1.29 |
 
 ### RP2350-Touch-LCD-2
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 54.3 | 106.0 | 215.9 | 1.16 | 158 | 727 | 1.50 |
-| Gouraud | 37.5 | 73.3 | 30.2 | 8.28 | 127 | 534 | 1.53 |
-| Span shader | 25.1 | 49.0 | 12.1 | 20.59 | 107 | 354 | 1.61 |
-| Texture S | 31.2 | 61.0 | 19.1 | 13.11 | 110 | 454 | 1.56 |
-| Texture L | 19.7 | 38.5 | 5.8 | 42.78 | 107 | 457 | 1.34 |
+| Flat | 62.2 | 121.4 | 202.7 | 1.23 | 156 | 926 | 1.45 |
+| Gouraud | 41.4 | 80.9 | 29.9 | 8.36 | 126 | 636 | 1.51 |
+| Span shader | 26.7 | 52.1 | 12.1 | 20.70 | 107 | 395 | 1.59 |
+| Texture S | 33.8 | 66.0 | 19.0 | 13.18 | 109 | 523 | 1.55 |
+| Texture L | 20.4 | 39.8 | 5.8 | 42.86 | 107 | 527 | 1.29 |
 
 
 What they show:
 
 - **The arena in PSRAM costs little** as long as nothing else competes for the cache: up
   to 2% of the throughput. With the large texture in flash as well it is 6% on the
-  CoreP4X and 20% on the CoreS3, whose flash and PSRAM share a cache and a bus.
+  CoreP4X and 21% on the CoreS3, whose flash and PSRAM share a cache and a bus.
 - **A span shader can take the place of a large texture.** The wall costs 21 to 24 cycles
-  per pixel on every board. Against the same picture in flash the throughput is 15%
-  higher on the CoreP4X, 10% on the CYD and 28% on the RP2350, and it takes no flash. On
-  the CoreS3 it is 5% lower with the arena in SRAM and 17% higher with it in PSRAM.
+  per pixel on every board. Against the same picture in flash the throughput is 16%
+  higher on the CoreP4X, 7% on the CYD and 31% on the RP2350, and it takes no flash. On
+  the CoreS3 it is 6% lower with the arena in SRAM and 18% higher with it in PSRAM.
 - **A small texture in SRAM is faster than this shader** on every board, where a picture
   that repeats will do.
 - **The large texture costs 1.7 to 3.3 times as many cycles per pixel** as the small one,

@@ -290,9 +290,9 @@ the scenes (`DEMO3D_CODE_IN_RAM`) and the models of three scenes
 then a texture, took a quarter of the frame); the arowana tank's code runs from RAM but
 its 115 KB of constant data stays in flash (in RAM it left the heap 40 KB, too little
 for two 80-row strips, and the board reset over and over). Measured on
-2026-12-24, each scene held at its first take (`show N`): 36.7 fps (plant by the
-window), 35.7 fps (snowy mountain), 32.1 fps (nightmare city), 35.7 fps (arowana
-tank).
+2026-12-25 (ShapoGFX 1.31.0), each scene held at its first take (`show N`): 35.7 to
+36.9 fps (plant by the window), 36.1 to 37.1 (snowy mountain), 32.3 to 33.9 (nightmare
+city), 35.7 (arowana tank).
 
 ## Cheap Yellow Display
 
@@ -311,9 +311,10 @@ otherwise unused, all but 3 KB; what the nightmare city calls once a showing or 
 frame, `start()`, `build()` and `lights()`, stays in flash): from flash it shared the
 32 KB cache with the textures, and a frame took half as long again (13 to 18 fps; the
 scene's build 24 ms instead of 10).
-Measured on 2026-12-24, each scene held at its first take: 21.6 fps (plant by the
-window), 21.5 fps (snowy mountain), 19.5 fps (nightmare city), 26.5 fps (arowana tank,
-whose code stays in flash: the IRAM is full); no triangle or span dropped. On
+Measured on 2026-12-25 (ShapoGFX 1.31.0), each scene held at its first take: 20.9 to
+21.9 fps (plant by the window), 21.8 to 22.4 (snowy mountain), 19.9 to 20.9 (nightmare
+city), 26.3 to 26.5 (arowana tank, whose code stays in flash: the IRAM is full); no triangle or
+span dropped. On
 2026-12-18 (the port in ShapoGFX 1.26.0) 111 KB of the heap were left (about 48 KB with the two
 80-row strips, at the same frame rates within 3%).
 
@@ -344,14 +345,14 @@ ESP32-S3 at 240 MHz, 320 x 240 SPI panel, touch. Both cores draw with a render
 context each, in strips of 16 rows through `app::draw()` (the board takes its strips
 from buffers of its own: no stream); the arena (104 KB) is in internal RAM, the
 meshes and textures are read from flash, the renderer's scanline loop runs from
-internal RAM. Measured on 2026-12-24, each scene held at its first take (`show N`):
-24.7 fps (plant by the window), 23.8 fps (snowy mountain), 23.1 fps (nightmare
-city), 24.9 fps (arowana tank); no triangle or span dropped.
+internal RAM. Measured on 2026-12-25 (ShapoGFX 1.31.0), each scene held at its first
+take (`show N`): 24.2 to 24.7 fps (plant by the window), 24.0 to 24.6 (snowy mountain),
+23.2 to 24.4 (nightmare city), 24.9 (arowana tank); no triangle or span dropped.
 
 ## M5Stack CoreP4X
 
 ESP32-P4 at 400 MHz, the whole 480 x 480 panel (the scenes take the screen's aspect
 as it is), touch. Both cores draw with a render context each, in strips of 40 rows
-through `app::draw()`. Measured on 2026-12-24, each scene held at its first take:
-28.6 fps (plant by the window), 25.6 fps (snowy mountain), 23.6 fps (nightmare
-city), 30.7 fps (arowana tank); no triangle or span dropped.
+through `app::draw()`. Measured on 2026-12-25 (ShapoGFX 1.31.0), each scene held at its
+first take: 27.9 to 29.2 fps (plant by the window), 25.8 to 26.5 (snowy mountain), 23.9
+to 24.7 (nightmare city), 30.6 to 31.0 (arowana tank); no triangle or span dropped.
