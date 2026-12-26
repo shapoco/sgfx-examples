@@ -30,11 +30,13 @@ namespace board {
 namespace {
 
 // The PPA reads the strip as a bus master, which does not see the CPU's data
-// cache, so what was just drawn has to be written back first
+// cache, so what was just drawn has to be written back first. (A strip of
+// hooks.frameRect ends anywhere in a cache line, hence UNALIGNED.)
 void flushForDma(const void *p, size_t bytes) {
   static bool complained = false;
   const esp_err_t err = esp_cache_msync(
-      (void *)p, bytes, ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_TYPE_DATA);
+      (void *)p, bytes,
+      ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_TYPE_DATA | ESP_CACHE_MSYNC_FLAG_UNALIGNED);
   if (err != ESP_OK && !complained) {
     complained = true;
     std::printf("cache msync refused the strip buffer, err %d\n", (int)err);
