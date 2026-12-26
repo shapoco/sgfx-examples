@@ -116,23 +116,20 @@ On 2026-12-27 (ShapoGFX 1.33.0) with the balls of `hold 9` and the controls as t
 |---|---|---|---|---|
 | Screen | 320 x 240 | 320 x 240 | 320 x 240 | 480 x 480 |
 | Arena | 192 KB | 126 KB | 128 KB | 256 KB (PSRAM) |
-| Clay | 45.3 | 31.5 | 35.2 | 73.0 |
-| Mercury | 31.9 | 23.2 | 27.2 | 28.5 |
-| Water | 19.0 | 15.3 | 17.7 | 14.9 |
-| Bubble | 26.8 | 20.0 | 23.5 | 22.1 |
-| Lava | 18.4 | 16.3 (*) | 19.1 (*) | 14.3 |
-| Wood | 21.5 | 18.5 (*) | 21.8 (*) | 17.7 |
-| Brick | 21.5 | 20.2 (*) | 23.1 (*) | 19.0 |
-| Cow | 21.2 | 18.6 (*) | 22.1 (*) | 17.4 |
-| Clay, flat | 41.7 | 28.5 | 31.3 | 73.7 |
-| Update with water | 11.1 ms | 18.0 ms | 17.3 ms | 8.5 ms |
+| Clay | 45.3 | 31.5 | 35.2 | 73.4 |
+| Mercury | 33.1 | 23.2 | 27.2 | 29.5 |
+| Water | 20.4 | 15.3 | 17.7 | 15.8 |
+| Bubble | 28.3 | 20.0 | 23.5 | 23.3 |
+| Lava | 19.5 | 16.3 (*) | 19.1 (*) | 15.1 |
+| Wood | 22.6 | 18.5 (*) | 21.8 (*) | 18.7 |
+| Brick | 22.8 | 20.2 (*) | 23.1 (*) | 20.0 |
+| Cow | 22.4 | 18.6 (*) | 22.1 (*) | 18.3 |
+| Clay, flat | 41.5 | 28.5 | 31.3 | 74.2 |
+| Update with water | 11.0 ms | 18.0 ms | 17.3 ms | 8.1 ms |
 | Finest cells that fit, clay | 0.085 | 0.120 | 0.120 | 0.071 |
 
 (*) with cells of 0.143: the coordinates these materials need make the triangles larger in
 memory, and the arena does not hold them at 0.12.
-
-The figures of the RP2350-Touch-LCD-2 and the CoreP4X were taken with a weaker attraction
-between the balls (`ATTRACTION` 0.35 instead of 1), so with the balls in other places.
 
 On the CoreP4X the picture is 480 rows, so the shaders shade every other pixel and take
 the mean of the neighbors for the ones between.
