@@ -1,0 +1,7 @@
+# metaball3d on the PC: frames as PNG files (../preview.sh)
+cmake_minimum_required(VERSION 3.16)
+project(preview CXX)
+set(SCREEN_W 480)
+set(SCREEN_H 360)
+set(SHAPOGFX3D_SHADER 1 CACHE STRING "" FORCE)
+include(../../host.cmake)

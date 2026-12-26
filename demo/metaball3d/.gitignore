@@ -1,0 +1,7 @@
+/build_host/
+/build_host.log
+/*.png
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
