@@ -11,8 +11,12 @@ namespace {
 constexpr float GROUND_REACH = 1500.0f;  // the terrain is marched this far, flat ground beyond
 constexpr float MARCH_SLOPE = 0.35f;     // of the ground, hardly ever exceeded: how far a step may go
 constexpr float MARCH_GROWTH = 0.01f;    // the least step per meter of distance
-// The projection has equal areas: each texel is a cone of 16 / N^2 sr
-constexpr float CONE_HALF = 2.0f / EnvMap::N;
+// The map is equirectangular: a texel is 2 pi / W by pi / H radians at the
+// horizon and narrower by the cosine of the elevation above and below it
+constexpr float TEXEL_HALF_W = PI / EnvMap::W, TEXEL_HALF_H = PI / (2 * EnvMap::H);
+// The radius of the cone of as many steradians as a texel at the horizon,
+// sqrt(4 TEXEL_HALF_W TEXEL_HALF_H / PI): the largest
+const float CONE_MAX = std::sqrt(4.0f / PI * TEXEL_HALF_W * TEXEL_HALF_H);
 constexpr int TILE = 16;                 // the objects are looked up by tiles of this many texels
 constexpr colorf CROWN = {0.40f, 0.64f, 0.28f, 1};  // between the crowns' dark and light greens
 constexpr colorf ROCK = {0.52f, 0.49f, 0.43f, 1};   // the stone of flora.cpp, on average
@@ -37,7 +41,7 @@ struct EnvMap::Object {
   float dist;    // from the eye to the center
   vec3f toward;  // unit vector from the eye to the center
   float angular; // the angular radius of its mean radius, radians
-  float cosNear; // cos(angular + CONE_HALF): a ray outside misses it
+  float cosNear; // cos(angular + CONE_MAX): a ray outside misses it
   colorf color;
   float cover;   // cloud shadow over it
 };
@@ -45,10 +49,10 @@ struct EnvMap::Object {
 size_t EnvMap::workBytes() { return (sizeof(Object) + sizeof(Object *)) * OBJECTS_MAX; }
 
 bool EnvMap::init(Pool &pool) {
-  tex_ = pool.array<uint16_t>((size_t)N * N);
+  tex_ = pool.array<uint16_t>((size_t)W * H);
   if (!tex_) return false;
-  for (int i = 0; i < N * N; i++) tex_[i] = g2::packRgb565Swapped(0.6f, 0.75f, 0.95f);
-  texture_ = {g3::PixelFormat::RGB565_SWAPPED, N, N, N * 2, tex_};
+  for (int i = 0; i < W * H; i++) tex_[i] = g2::packRgb565Swapped(0.6f, 0.75f, 0.95f);
+  texture_ = {g3::PixelFormat::RGB565_SWAPPED, W, H, W * 2, tex_};
   return true;
 }
 
@@ -78,7 +82,7 @@ void EnvMap::render(const Frame &f, const World &world, const Sky &sky, const ve
     o.toward = to * (1.0f / o.dist);
     const float rMean = std::cbrt(radii.x * radii.y * radii.z);
     o.angular = std::asin(clampf(rMean / o.dist, 0, 1));
-    o.cosNear = std::cos(o.angular + CONE_HALF);
+    o.cosNear = std::cos(o.angular + CONE_MAX);
     o.color = color;
     o.cover = cover;
   };
@@ -101,29 +105,30 @@ void EnvMap::render(const Frame &f, const World &world, const Sky &sky, const ve
 
   const Object **const tile = (const Object **)(objs + OBJECTS_MAX);
   float ground = 0;
-  for (int tj = 0; tj < N; tj += TILE) {
-    if (progress) progress((float)tj / N);
-    for (int ti = 0; ti < N; ti += TILE) {
+  for (int tj = 0; tj < H; tj += TILE) {
+    if (progress) progress((float)tj / H);
+    for (int ti = 0; ti < W; ti += TILE) {
       // The objects that reach into the tile, all of them under the horizon
-      const vec3f mid = g3::envMapDir((ti + TILE * 0.5f) / N, (tj + TILE * 0.5f) / N);
+      const vec3f mid = g3::envMapDir((ti + TILE * 0.5f) / W, (tj + TILE * 0.5f) / H);
       float reach = 1.0f, low = mid.y;
       for (int k = 0; k < 4; k++) {
-        const vec3f d = g3::envMapDir((float)(ti + (k & 1) * TILE) / N, (float)(tj + (k >> 1) * TILE) / N);
+        const vec3f d = g3::envMapDir((float)(ti + (k & 1) * TILE) / W, (float)(tj + (k >> 1) * TILE) / H);
         reach = std::fmin(reach, g3::dot(d, mid));
         low = std::fmin(low, d.y);
       }
       int count = 0;
       if (low < 0) {
-        const float angle = 1.1f * std::acos(clampf(reach, -1, 1)) + CONE_HALF;
+        const float angle = 1.1f * std::acos(clampf(reach, -1, 1)) + CONE_MAX;
         for (int k = 0; k < objCount; k++) {
           if (g3::dot(mid, objs[k].toward) > std::cos(angle + objs[k].angular)) tile[count++] = &objs[k];
         }
       }
       for (int j = tj; j < tj + TILE; j++) {
+        const float cone = CONE_MAX * std::sqrt(std::sin(PI * (j + 0.5f) / H));
         for (int i = ti; i < ti + TILE; i++) {
-          const vec3f d = g3::envMapDir((i + 0.5f) / N, (j + 0.5f) / N);
-          const colorf c = trace(f, sky, eye, d, tile, count, ground);
-          tex_[j * N + i] = g2::packRgb565Swapped(clampf(c.r, 0, 1), clampf(c.g, 0, 1), clampf(c.b, 0, 1));
+          const vec3f d = g3::envMapDir((i + 0.5f) / W, (j + 0.5f) / H);
+          const colorf c = trace(f, sky, eye, d, cone, tile, count, ground);
+          tex_[j * W + i] = g2::packRgb565Swapped(clampf(c.r, 0, 1), clampf(c.g, 0, 1), clampf(c.b, 0, 1));
         }
       }
     }
@@ -132,7 +137,7 @@ void EnvMap::render(const Frame &f, const World &world, const Sky &sky, const ve
 }
 
 colorf EnvMap::trace(const Frame &f, const Sky &sky, const vec3f &eye, const vec3f &d,
-                     const Object *const *objs, int objCount, float &ground) const {
+                     float cone, const Object *const *objs, int objCount, float &ground) const {
   colorf c;
   float tHit = 1e30f;  // where the ray meets the ground or the water
   if (d.y >= 0) {
@@ -149,10 +154,9 @@ colorf EnvMap::trace(const Frame &f, const Sky &sky, const vec3f &eye, const vec
       const float halo = 0.6f * std::pow(toSun, 200.0f);
       c = lerp(c, {1.0f, 1.0f, 0.96f, 1}, clampf(disc + halo, 0, 1));
     }
-    // The clouds, averaged over the texel: at the angle a from straight down
-    // it is narrower than a square one by cos(a / 2) and as much taller
-    const float ca = std::sqrt(std::fmax(1e-4f, 0.5f * (1.0f - d.y)));  // cos(a / 2)
-    c = sky.cloudsOver(c, d, {CONE_HALF * ca, CONE_HALF / ca}, f.sunDir);
+    // The clouds, averaged over the texel
+    const float narrow = std::sqrt(std::fmax(1e-4f, 1.0f - d.y * d.y));  // cos(el)
+    c = sky.cloudsOver(c, d, {TEXEL_HALF_W * narrow, TEXEL_HALF_H}, f.sunDir);
   } else {
     // The ground. Past the reach it is flat, by then all haze anyway
     const float flat = std::sqrt(std::fmax(0.0f, 1.0f - d.y * d.y));
@@ -225,7 +229,7 @@ colorf EnvMap::trace(const Frame &f, const Sky &sky, const vec3f &eye, const vec
     if (dt <= o.cosNear) continue;
     if (o.dist - o.radii.y > tHit) continue;  // behind the ground
     const float beta = std::acos(clampf(dt, -1, 1));
-    const float cover = discOverlap(CONE_HALF, o.angular, beta) / (PI * CONE_HALF * CONE_HALF);
+    const float cover = discOverlap(cone, o.angular, beta) / (PI * cone * cone);
     if (cover <= 0.002f) continue;
     // Lit as an ellipsoid at the point under the ray: the surface point
     // nearest the ray on the near side, in the object's frame (the ray

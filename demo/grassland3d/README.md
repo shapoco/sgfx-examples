@@ -161,7 +161,7 @@ points (each wing a fan over its outline: six corners at a distance, ten within
 The cubes (`cubes.cpp`) are eight mirror
 cubes of 88 m floating 200 m up, a block that turns slowly while one cube at a time
 rolls a quarter turn: at startup the world around them is traced from the block's
-center into a 512 x 512 environment map for the renderer's `ENV_MAP` (`envmap.cpp`: above the
+center into a 1024 x 256 environment map for the renderer's `ENV_MAP` (`envmap.cpp`: above the
 horizon each texel is the sky's gradient, the glow and the disc of the sun and the
 pictures of the clouds, below it the terrain marched along the ray, shaded by its slope, the
 flowers and the cloud shadows and hazed by the distance, the lakes where the ray
@@ -169,9 +169,8 @@ meets the water first, and the trees' crowns and the rocks as ellipsoids blended
 in by the share of the texel's cone they cover, so that even those smaller than a
 texel leave their color). That takes seconds on a device; a callback
 (`Demo::setProgress()`) lets it show a gauge (`Demo::drawGauge()`) meanwhile. The renderer interpolates the map's coordinates
-linearly between vertices, which a face filling the screen cannot hide (the horizon
-is a curve in the map, so a straight run of coordinates across a face can pass from
-sky through ground to sky): the faces turned towards the camera are put as grids of
+linearly between vertices, which a face filling the screen cannot hide (a straight
+edge of the world is a curve in the map): the faces turned towards the camera are put as grids of
 up to 6 x 6 quads, finer the nearer the cube, and the faces turned away are not put
 at all. The lens flare of the sun is withheld while a cube hides it.
 
@@ -211,7 +210,7 @@ console of a board.
 
 ## Running it
 
-Everything needs `SHAPOGFX_PATH`, the path of a ShapoGFX checkout (1.26 or newer).
+Everything needs `SHAPOGFX_PATH`, the path of a ShapoGFX checkout (1.32 or newer).
 
 | Target | Directory | Build |
 |---|---|---|
