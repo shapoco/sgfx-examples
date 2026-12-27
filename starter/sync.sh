@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 check=
 if [ "${1:-}" = --check ]; then check=1; shift; fi
 if [ $# -gt 0 ]; then dirs=("$@"); else dirs=(*/); fi
-FILES=(app/app.hpp app/pointer_events.hpp app/app.cpp host/main.cpp preview.sh web/main.cpp web/web.mk web/viewer.js web/index.html web/check.js)
+FILES=(LICENSE app/app.hpp app/pointer_events.hpp app/app.cpp host/main.cpp preview.sh web/main.cpp web/web.mk web/viewer.js web/index.html web/check.js)
 status=0
 for dir in "${dirs[@]}"; do
   dir="${dir%/}"
@@ -27,6 +27,7 @@ for dir in "${dirs[@]}"; do
   done
 done
 # The demos (../demo/NAME/) take the same files except the sample application
+# and LICENSE (the repository's covers them)
 DEMO_FILES=(app/app.hpp app/pointer_events.hpp host/main.cpp preview.sh web/main.cpp web/web.mk web/viewer.js web/index.html web/check.js)
 if [ $# -eq 0 ]; then
   for dir in ../demo/*/; do
@@ -54,6 +55,16 @@ if [ $# -eq 0 ] && [ -d ../docs ] && ! cmp -s common/web/viewer.js ../docs/viewe
   else
     cp -p common/web/viewer.js ../docs/viewer.js
     echo "updated: ../docs/viewer.js"
+  fi
+fi
+# The repository's own LICENSE
+if [ $# -eq 0 ] && ! cmp -s common/LICENSE ../LICENSE; then
+  if [ -n "$check" ]; then
+    echo "differs: ../LICENSE"
+    status=1
+  else
+    cp -p common/LICENSE ../LICENSE
+    echo "updated: ../LICENSE"
   fi
 fi
 exit $status

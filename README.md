@@ -104,3 +104,7 @@ idf.py -p "$(tools/ports.py find m5cores3)" flash
 ## For coding agents
 
 See [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT License](LICENSE). Each starter has a copy of it, which covers the starter's files in a project made from it. The WebAssembly modules in `docs/` also contain third-party code: see [docs/THIRD_PARTY_NOTICES.txt](docs/THIRD_PARTY_NOTICES.txt).

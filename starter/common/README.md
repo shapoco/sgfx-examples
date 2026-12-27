@@ -5,6 +5,8 @@ The master copies of what is identical in every starter:
 - `app/app.hpp`: the application interface. `app/pointer_events.hpp`: an optional
   helper that turns the pointer state into down / move / up events.
 - `app/app.cpp`: the sample application (starters only; a demo has its own).
+- `LICENSE`: the license, so that a copied starter carries it (starters only; the
+  `LICENSE` of the repository is a copy too).
 - `host/main.cpp`, `preview.sh`: the preview on the PC.
 - `web/`: the application as a web page (`main.cpp`, `web.mk`, `viewer.js`,
   `index.html`, and `check.js`, which runs the page's module in Node.js).
