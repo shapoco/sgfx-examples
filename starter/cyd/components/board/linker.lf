@@ -10,3 +10,6 @@
 archive: libshapo-gfx.a
 entries:
     gfx3d (noflash)
+    # (called once at the start: IRAM is short)
+    gfx3d:_ZN7shapoco5gfx3d10Graphics3D4initERKNS0_6ConfigE (default)
+    gfx3d:_ZN7shapoco5gfx3d10Graphics3D6deinitEv (default)

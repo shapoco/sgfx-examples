@@ -5,14 +5,19 @@
 # from flash would share it with them, and each would push the other out.
 # Together about 70 KB of the 72 KB of IRAM that the ESP-IDF leaves unused,
 # which is no part of the heap. The arowana tank finds no room and runs from
-# flash.
+# flash, and so does what is called once a showing (start) or once a frame
+# (build, lights). A signature that changes needs its entry here changed too, or
+# the function silently goes to IRAM.
 [mapping:demo3d_scenes]
 archive: libmain.a
 entries:
     plant_by_the_window (noflash_text)
     snowy_mountain (noflash_text)
     nightmare_city (noflash_text)
-    # (called once a showing or once a frame: the room is short)
+    plant_by_the_window:_ZN6demo3d16PlantByTheWindow5startEiii (default)
+    plant_by_the_window:_ZN6demo3d16PlantByTheWindow5buildERN7shapoco5gfx3d10Graphics3DEf (default)
+    snowy_mountain:_ZN6demo3d13SnowyMountain5startEiii (default)
+    snowy_mountain:_ZN6demo3d13SnowyMountain5buildERN7shapoco5gfx3d10Graphics3DEf (default)
     nightmare_city:_ZN6demo3d13NightmareCity5startEiii (default)
     nightmare_city:_ZN6demo3d13NightmareCity5buildERN7shapoco5gfx3d10Graphics3DEf (default)
     nightmare_city:_ZN6demo3d13NightmareCity6lightsEf (default)

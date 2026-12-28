@@ -173,11 +173,11 @@ custom shaders need `CONFIG_SHAPOGFX3D_SHADER=y` and `SHAPOGFX3D_SHADER` 1. Dele
   with the RAM taken by the renderer and Wi-Fi, a service task whose stack does not
   fit is simply not created, and nothing in the log says so.
 - **IRAM is nearly full once Wi-Fi is linked.** `components/board/linker.lf` puts
-  ShapoGFX's 3D renderer in IRAM (30 KB; from flash it competes with textures for the
-  32 KB flash cache). Without Wi-Fi 40 KB of IRAM remain. With Wi-Fi and the SDK's
-  defaults the link fails (`.iram0.text` 2 KB over); `sdkconfig.defaults` therefore
+  ShapoGFX's 3D renderer in IRAM (36 KB; from flash it competes with textures for the
+  32 KB flash cache). Without Wi-Fi 35 KB of IRAM remain. With Wi-Fi and the SDK's
+  defaults the link fails (`.iram0.text` some 7 KB over); `sdkconfig.defaults` therefore
   sets `CONFIG_ESP_WIFI_IRAM_OPT=n` and `CONFIG_ESP_WIFI_RX_IRAM_OPT=n`, with which
-  23 KB remain. If the link still reports an IRAM overflow (more SDK components, or
+  about 18 KB remain. If the link still reports an IRAM overflow (more SDK components, or
   your own `IRAM_ATTR` code), change `gfx3d (noflash)` to `gfx3d (default)` in
   `linker.lf` and accept the slower renderer. Bluetooth has not been tried.
 - **The first start blocks on a calibration screen** (orientation, three crosses,

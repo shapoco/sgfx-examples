@@ -307,13 +307,13 @@ are the renderer's arena (104 KB) and the ring (41 KB, where two 80-row strips t
 102 KB); the scenes' meshes and textures are read from flash. The
 code of the renderer and of the scenes runs from IRAM
 (`cyd/main/linker.lf`, about 70 KB of the IRAM that is
-otherwise unused, all but 3 KB; what the nightmare city calls once a showing or once a
+otherwise unused, all but 2 KB; what the scenes call once a showing or once a
 frame, `start()`, `build()` and `lights()`, stays in flash): from flash it shared the
 32 KB cache with the textures, and a frame took half as long again (13 to 18 fps; the
 scene's build 24 ms instead of 10).
-Measured on 2026-12-25 (ShapoGFX 1.31.0), each scene held at its first take: 20.9 to
-21.9 fps (plant by the window), 21.8 to 22.4 (snowy mountain), 19.9 to 20.9 (nightmare
-city), 26.3 to 26.5 (arowana tank, whose code stays in flash: the IRAM is full); no triangle or
+Measured on 2026-12-29 (ShapoGFX 1.36.2), each scene held at its first take: 21.4 to
+26.0 fps (plant by the window), 22.4 to 24.1 (snowy mountain), 20.2 to 22.9 (nightmare
+city), 28.3 to 28.6 (arowana tank, whose code stays in flash: the IRAM is full); no triangle or
 span dropped. On
 2026-12-18 (the port in ShapoGFX 1.26.0) 111 KB of the heap were left (about 48 KB with the two
 80-row strips, at the same frame rates within 3%).
