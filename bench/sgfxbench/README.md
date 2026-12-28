@@ -78,78 +78,79 @@ pixel was drawn exactly once.
 
 ## Results
 
-ShapoGFX 1.31.1, measured on 2026-12-25. Two runs agreed to about 1%.
+ShapoGFX 1.36.1, measured on 2026-12-29. One run per board; repeated runs
+agree to about 1%.
 
 ### CoreP4X (Arena in SRAM)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 75.5 | 147.4 | 1311.1 | 0.31 | 292 | 1546 | 1.72 |
-| Gouraud | 37.1 | 72.5 | 23.4 | 17.13 | 219 | 1172 | 1.82 |
-| Span shader | 23.2 | 45.4 | 17.8 | 22.50 | 191 | 597 | 1.86 |
-| Texture S | 32.0 | 62.4 | 28.3 | 14.15 | 192 | 828 | 1.81 |
-| Texture L | 20.1 | 39.2 | 14.8 | 27.10 | 192 | 864 | 1.40 |
+| Flat | 81.8 | 159.7 | 1269.9 | 0.31 | 425 | 1540 | 1.79 |
+| Gouraud | 39.0 | 76.2 | 23.3 | 17.14 | 331 | 1149 | 1.87 |
+| Span shader | 23.7 | 46.4 | 17.8 | 22.52 | 239 | 594 | 1.88 |
+| Texture S | 33.0 | 64.6 | 28.3 | 14.14 | 240 | 828 | 1.84 |
+| Texture L | 20.5 | 40.0 | 14.7 | 27.12 | 240 | 865 | 1.41 |
 
 ### CoreP4X (Arena in PSRAM)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 75.6 | 147.7 | 1262.9 | 0.32 | 293 | 1549 | 1.73 |
-| Gouraud | 37.2 | 72.6 | 23.4 | 17.12 | 219 | 1174 | 1.82 |
-| Span shader | 23.3 | 45.4 | 17.8 | 22.50 | 191 | 597 | 1.86 |
-| Texture S | 32.0 | 62.4 | 28.3 | 14.13 | 193 | 827 | 1.81 |
-| Texture L | 18.8 | 36.7 | 14.7 | 27.16 | 192 | 823 | 1.34 |
+| Flat | 81.8 | 159.8 | 1271.3 | 0.31 | 425 | 1537 | 1.79 |
+| Gouraud | 39.0 | 76.1 | 23.3 | 17.14 | 330 | 1146 | 1.87 |
+| Span shader | 23.7 | 46.4 | 17.8 | 22.51 | 239 | 594 | 1.88 |
+| Texture S | 33.0 | 64.5 | 28.3 | 14.15 | 240 | 826 | 1.84 |
+| Texture L | 19.1 | 37.3 | 14.7 | 27.20 | 240 | 822 | 1.35 |
 
 ### CoreS3 (Arena in SRAM)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 55.5 | 108.4 | 647.7 | 0.37 | 138 | 775 | 1.49 |
-| Gouraud | 34.2 | 66.8 | 14.8 | 16.19 | 107 | 565 | 1.57 |
-| Span shader | 24.6 | 47.9 | 10.4 | 23.08 | 93 | 370 | 1.62 |
-| Texture S | 31.2 | 60.9 | 19.7 | 12.18 | 93 | 474 | 1.56 |
-| Texture L | 26.2 | 51.1 | 11.5 | 20.89 | 93 | 476 | 1.45 |
+| Flat | 64.4 | 125.8 | 646.9 | 0.37 | 209 | 775 | 1.57 |
+| Gouraud | 38.7 | 75.5 | 14.8 | 16.19 | 168 | 564 | 1.65 |
+| Span shader | 26.1 | 50.9 | 10.4 | 23.08 | 119 | 369 | 1.66 |
+| Texture S | 33.7 | 65.8 | 19.7 | 12.19 | 119 | 473 | 1.61 |
+| Texture L | 27.9 | 54.5 | 11.5 | 20.89 | 119 | 475 | 1.48 |
 
 ### CoreS3 (Arena in PSRAM)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 55.4 | 108.2 | 647.6 | 0.37 | 138 | 775 | 1.49 |
-| Gouraud | 34.1 | 66.6 | 14.8 | 16.19 | 106 | 565 | 1.57 |
-| Span shader | 24.0 | 46.8 | 10.4 | 23.08 | 86 | 370 | 1.60 |
-| Texture S | 30.3 | 59.2 | 19.7 | 12.18 | 86 | 474 | 1.54 |
-| Texture L | 19.5 | 38.1 | 11.3 | 21.16 | 86 | 432 | 1.16 |
+| Flat | 64.3 | 125.5 | 647.6 | 0.37 | 209 | 775 | 1.57 |
+| Gouraud | 38.6 | 75.4 | 14.8 | 16.19 | 167 | 564 | 1.65 |
+| Span shader | 25.5 | 49.8 | 10.4 | 23.08 | 109 | 369 | 1.64 |
+| Texture S | 32.7 | 63.9 | 19.7 | 12.19 | 109 | 473 | 1.59 |
+| Texture L | 20.5 | 40.1 | 11.3 | 21.17 | 109 | 431 | 1.17 |
 
 ### Cheap Yellow Display (CYD)
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 39.5 | 77.1 | 310.3 | 0.77 | 125 | 663 | 1.23 |
-| Gouraud | 28.7 | 56.0 | 14.8 | 16.22 | 97 | 489 | 1.47 |
-| Span shader | 21.1 | 41.3 | 9.9 | 24.32 | 84 | 329 | 1.54 |
-| Texture S | 26.0 | 50.8 | 19.7 | 12.21 | 84 | 427 | 1.42 |
-| Texture L | 19.5 | 38.0 | 7.8 | 30.77 | 84 | 424 | 1.29 |
+| Flat | 44.2 | 86.3 | 310.9 | 0.77 | 188 | 664 | 1.25 |
+| Gouraud | 32.1 | 62.7 | 14.8 | 16.21 | 151 | 489 | 1.52 |
+| Span shader | 22.4 | 43.7 | 9.9 | 24.32 | 108 | 328 | 1.57 |
+| Texture S | 28.1 | 54.8 | 19.7 | 12.21 | 108 | 427 | 1.46 |
+| Texture L | 20.3 | 39.6 | 7.8 | 30.77 | 108 | 424 | 1.29 |
 
 ### RP2350-Touch-LCD-2
 
 | Fill | Thru.<br>(ktri/s) | fps | Fill rate<br>(Mpix/s) | cyc/pix | Setup<br>(ktri/s) | Scan<br>(kspan/s) | Speedup |
 |---|---|---|---|---|---|---|---|
-| Flat | 66.5 | 129.8 | 203.3 | 1.23 | 181 | 941 | 1.48 |
-| Gouraud | 43.1 | 84.2 | 29.9 | 8.35 | 140 | 642 | 1.53 |
-| Span shader | 27.9 | 54.5 | 12.1 | 20.69 | 128 | 398 | 1.62 |
-| Texture S | 35.6 | 69.6 | 19.0 | 13.18 | 128 | 528 | 1.57 |
-| Texture L | 21.1 | 41.3 | 5.8 | 42.86 | 128 | 533 | 1.30 |
+| Flat | 72.6 | 141.7 | 202.6 | 1.23 | 243 | 926 | 1.53 |
+| Gouraud | 46.7 | 91.3 | 29.9 | 8.36 | 196 | 634 | 1.58 |
+| Span shader | 29.2 | 56.9 | 12.1 | 20.66 | 160 | 395 | 1.65 |
+| Texture S | 37.5 | 73.3 | 19.1 | 13.12 | 160 | 523 | 1.61 |
+| Texture L | 21.7 | 42.4 | 5.8 | 42.84 | 160 | 527 | 1.31 |
 
 
 What they show:
 
 - **The arena in PSRAM costs little** as long as nothing else competes for the cache: up
-  to 3% of the throughput. With the large texture in flash as well it is 6% on the
+  to 3% of the throughput. With the large texture in flash as well it is 7% on the
   CoreP4X and 26% on the CoreS3, whose flash and PSRAM share a cache and a bus.
 - **A span shader can take the place of a large texture.** The wall costs 21 to 24 cycles
   per pixel on every board. Against the same picture in flash the throughput is 16%
-  higher on the CoreP4X, 9% on the CYD and 32% on the RP2350, and it takes no flash. On
-  the CoreS3 it is 6% lower with the arena in SRAM and 23% higher with it in PSRAM.
+  higher on the CoreP4X, 10% on the CYD and 34% on the RP2350, and it takes no flash. On
+  the CoreS3 it is 7% lower with the arena in SRAM and 24% higher with it in PSRAM.
 - **A small texture in SRAM is faster than this shader** on every board, where a picture
   that repeats will do.
 - **The large texture costs 1.7 to 3.3 times as many cycles per pixel** as the small one,
