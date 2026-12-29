@@ -49,35 +49,54 @@ void start(int i) {
   g_state = bench::prepare(i) ? State::SHOW : State::FAILED;
 }
 
+double pixelsPerTriangle(int grid) { return (double)(g_w * g_h) / bench::triangles(grid); }
+
+// A throughput in ktri/s; "-" when the triangles did not fit into the arena
+const char *throughputText(char (&s)[16], const bench::Result &r, int grid) {
+  const double v = r.triangleThroughput(grid) * 1e-3;
+  std::snprintf(s, sizeof(s), v > 0 ? "%.1f" : "-", v);
+  return s;
+}
+
 void printResults() {
   const int n = bench::conditionCount();
-  std::printf("\nSgfxBench: ShapoGFX %s, %s, %s at %u MHz, %d core(s), %dx%d RGB565, %d triangles, strips of %d "
-              "rows, renderer code in %s\n",
+  std::printf("\nSgfxBench: ShapoGFX %s, %s, %s at %u MHz, %d core(s), %dx%d RGB565, strips of %d rows, renderer "
+              "code in %s\n",
               SHAPOGFX_VERSION_STRING, app::BOARD_NAME, port::chipName(), (unsigned)((g_hz + 500000) / 1000000),
-              port::cores(), g_w, g_h, bench::TRIANGLES, bench::STRIP_ROWS, BENCH_CODE_IN);
-  std::printf("%-6s %-12s | %10s %7s | %9s %7s | %8s %9s | %7s\n", "arena", "fill", "throughput", "fps", "fill rate",
-              "cycles", "setup", "scan", "speedup");
-  std::printf("%-6s %-12s | %10s %7s | %9s %7s | %8s %9s | %7s\n", "", "", "ktri/s", "", "Mpixel/s", "/pixel",
-              "ktri/s", "kspan/s", "");
+              port::cores(), g_w, g_h, bench::STRIP_ROWS, BENCH_CODE_IN);
+  std::printf("Throughput by the size of the triangles, all cores, without the transfer to the panel. The rest: one "
+              "core, %d triangles of %.0f pixels.\n",
+              bench::TRIANGLES, pixelsPerTriangle(bench::MAIN));
+  std::printf("%-6s %-12s |", "arena", "fill");
+  for (int k = 0; k < bench::GRID_COUNT; k++) std::printf(" %4.0f px/tri", pixelsPerTriangle(k));
+  std::printf(" | %9s %7s | %8s %9s\n", "fill rate", "cycles", "setup", "scan");
+  std::printf("%-6s %-12s |", "", "");
+  for (int k = 0; k < bench::GRID_COUNT; k++) std::printf(" %11s", "ktri/s");
+  std::printf(" | %9s %7s | %8s %9s\n", "Mpixel/s", "/pixel", "ktri/s", "kspan/s");
   const double mhz = g_hz * 1e-6;
   for (int i = 0; i < n; i++) {
     const bench::Result &r = g_results[i];
     if (!r.done) continue;
-    std::printf("%-6s %-12s | %10.1f %7.1f | %9.2f %7.2f | %8.1f %9.1f | %7.2f%s\n", arenaName(i),
-                bench::fillName(bench::condition(i).fill), r.triangleThroughput() * 1e-3, r.fps(),
-                r.fillRate() * 1e-6, r.pixelUs() * mhz, r.setupRate() * 1e-3, r.scanRate() * 1e-3, r.speedup(),
-                r.ok ? "" : "  INCOMPLETE");
+    char t[16];
+    std::printf("%-6s %-12s |", arenaName(i), bench::fillName(bench::condition(i).fill));
+    for (int k = 0; k < bench::GRID_COUNT; k++) std::printf(" %11s", throughputText(t, r, k));
+    std::printf(" | %9.2f %7.2f | %8.1f %9.1f%s\n", r.fillRate() * 1e-6, r.pixelUs() * mhz, r.setupRate() * 1e-3,
+                r.scanRate() * 1e-3, r.ok ? "" : "  INCOMPLETE");
   }
   std::printf("csv,board,chip,mhz,cores,width,height,version,code,arena,fill,throughput_tri_s,fill_rate_px_s,"
-              "setup_rate_tri_s,scan_rate_span_s,build_us,render_us,wide_us,narrow_us,frame_us,spans,crc,ok\n");
+              "setup_rate_tri_s,scan_rate_span_s,build_us,render_us,wide_us,narrow_us,frame_us,spans,crc,ok");
+  for (int k = 0; k < bench::GRID_COUNT; k++) std::printf(",frame_us_%d_tri", bench::triangles(k));
+  std::printf("\n");
   for (int i = 0; i < n; i++) {
     const bench::Result &r = g_results[i];
     if (!r.done) continue;
-    std::printf("csv,%s,%s,%.1f,%d,%d,%d,%s,%s,%s,%s,%.0f,%.0f,%.0f,%.0f,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%08x,%d\n",
+    std::printf("csv,%s,%s,%.1f,%d,%d,%d,%s,%s,%s,%s,%.0f,%.0f,%.0f,%.0f,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%08x,%d",
                 app::BOARD_NAME, port::chipName(), mhz, port::cores(), g_w, g_h, SHAPOGFX_VERSION_STRING,
-                BENCH_CODE_IN, arenaName(i), bench::fillName(bench::condition(i).fill), r.triangleThroughput(),
-                r.fillRate(), r.setupRate(), r.scanRate(), r.buildUs, r.renderUs, r.wideUs, r.narrowUs, r.frameUs,
-                r.spans, (unsigned)r.crc, r.ok);
+                BENCH_CODE_IN, arenaName(i), bench::fillName(bench::condition(i).fill),
+                r.triangleThroughput(bench::MAIN), r.fillRate(), r.setupRate(), r.scanRate(), r.buildUs, r.renderUs,
+                r.wideUs, r.narrowUs, r.frameUs[bench::MAIN], r.spans, (unsigned)r.crc, r.ok);
+    for (int k = 0; k < bench::GRID_COUNT; k++) std::printf(",%.1f", r.frameUs[k]);
+    std::printf("\n");
   }
 }
 
@@ -133,17 +152,21 @@ void drawTable(g2::Graphics2D &g) {
   const int lines = 3 + n + n / bench::FILL_COUNT;
   const int pitch = std::min(g_h / lines, 24);
   int y = (g_h - pitch * lines) / 2;
-  const auto column = [](int k) { return g_w - 4 - (4 - k) * (g_w * 3 / 20); };  // right edge of column k
+  constexpr int COLUMNS = bench::GRID_COUNT + 1;  // the throughputs, the fill rate
+  const auto column = [](int k) { return g_w - 4 - (COLUMNS - 1 - k) * (g_w * 9 / 50); };  // right edge of column k
   char s[80];
   std::snprintf(s, sizeof(s), "SgfxBench %s  %s %u MHz x%d", SHAPOGFX_VERSION_STRING, port::chipName(),
                 (unsigned)((g_hz + 500000) / 1000000), port::cores());
   text(g, 4, y, HEAD, s);
   y += pitch;
-  static const char *const NAMES[2][5] = {{"Thru.", "fps", "Fill", "Setup", "Scan"},
-                                          {"ktri/s", "", "Mpx/s", "ktri/s", "ksp/s"}};
-  for (int l = 0; l < 2; l++, y += pitch) {
-    for (int k = 0; k < 5; k++) text(g, column(k), y, DIM, NAMES[l][k], true);
+  text(g, 4, y, DIM, "Triangles of");
+  for (int k = 0; k < COLUMNS; k++) {
+    const bool rate = k == COLUMNS - 1;
+    std::snprintf(s, sizeof(s), rate ? "Fill rate" : "%.0f px", rate ? 0.0 : pixelsPerTriangle(k));
+    text(g, column(k), y, DIM, s, true);
+    text(g, column(k), y + pitch, DIM, rate ? "Mpx/s" : "ktri/s", true);
   }
+  y += pitch * 2;
   for (int i = 0; i < n; i++) {
     if (i % bench::FILL_COUNT == 0) {
       std::snprintf(s, sizeof(s), "Arena in %s", arenaName(i));
@@ -153,11 +176,11 @@ void drawTable(g2::Graphics2D &g) {
     }
     const bench::Result &r = g_results[i];
     text(g, 4, y, r.ok ? TEXT : BAD, bench::fillName(bench::condition(i).fill));
-    const double v[5] = {r.triangleThroughput() * 1e-3, r.fps(), r.fillRate() * 1e-6, r.setupRate() * 1e-3,
-                         r.scanRate() * 1e-3};
-    for (int k = 0; k < 5 && r.done; k++) {
-      std::snprintf(s, sizeof(s), v[k] < 1000 ? "%.1f" : "%.0f", v[k]);
-      text(g, column(k), y, TEXT, s, true);
+    char t[16];
+    for (int k = 0; k < bench::GRID_COUNT && r.done; k++) text(g, column(k), y, TEXT, throughputText(t, r, k), true);
+    if (r.done) {
+      std::snprintf(t, sizeof(t), "%.1f", r.fillRate() * 1e-6);
+      text(g, column(COLUMNS - 1), y, TEXT, t, true);
     }
     y += pitch;
   }

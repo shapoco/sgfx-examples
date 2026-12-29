@@ -48,8 +48,15 @@ void onAllCores(void (*fn)(int core)) {
 }
 
 void *allocSram(size_t bytes) {
-  void *p = std::malloc(bytes + 63);
-  return p ? (void *)(((uintptr_t)p + 63) & ~(uintptr_t)63) : nullptr;
+  // (the block itself is kept in front of it, for freeSram())
+  void *block = std::malloc(bytes + 63 + sizeof(void *));
+  if (!block) return nullptr;
+  void **p = (void **)(((uintptr_t)block + sizeof(void *) + 63) & ~(uintptr_t)63);
+  p[-1] = block;
+  return p;
+}
+void freeSram(void *p) {
+  if (p) std::free(((void **)p)[-1]);
 }
 void *sramArena(size_t bytes) { return allocSram(bytes); }
 bool hasPsram() { return false; }

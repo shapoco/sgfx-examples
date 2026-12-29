@@ -17,10 +17,16 @@ namespace port {
 
 namespace {
 
-// The arena on the ESP32-P4: static, as the largest piece of internal RAM
-// that is left once the panel is up is about 32 KB
+// The arena is static where the heap in internal RAM is in pieces by the time
+// the panel is up. As large as leaves room for the meshes: the finest grid
+// fits with flat shading, on the ESP32-P4 with Gouraud shading as well.
 #if CONFIG_IDF_TARGET_ESP32P4
-alignas(64) uint8_t g_arena[80 * 1024];
+#define STATIC_ARENA_KB 183
+#elif CONFIG_IDF_TARGET_ESP32S3
+#define STATIC_ARENA_KB 147
+#endif
+#ifdef STATIC_ARENA_KB
+alignas(64) uint8_t g_arena[STATIC_ARENA_KB * 1024];
 #endif
 
 TaskHandle_t g_main = nullptr, g_worker = nullptr;
@@ -84,11 +90,18 @@ void onAllCores(void (*fn)(int core)) {
 void *allocSram(size_t bytes) { return allocCaps(bytes, MALLOC_CAP_INTERNAL); }
 
 void *sramArena(size_t bytes) {
-#if CONFIG_IDF_TARGET_ESP32P4
+#ifdef STATIC_ARENA_KB
   return bytes <= sizeof(g_arena) && esp_ptr_internal(g_arena) ? g_arena : nullptr;
 #else
   return allocSram(bytes);
 #endif
+}
+
+void freeSram(void *p) {
+#ifdef STATIC_ARENA_KB
+  if (p == g_arena) return;
+#endif
+  heap_caps_free(p);
 }
 
 #if CONFIG_SPIRAM

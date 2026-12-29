@@ -27,6 +27,7 @@ void onAllCores(void (*fn)(int core));
 void *allocSram(size_t bytes);
 void *allocPsram(size_t bytes);
 bool hasPsram();
+void freeSram(void *p);  // of allocSram() or sramArena(), or nullptr
 // The arena of the renderer in SRAM: apart from allocSram() because it is the
 // largest block and may have to be reserved before the heap is broken up
 void *sramArena(size_t bytes);

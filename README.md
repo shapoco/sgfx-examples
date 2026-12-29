@@ -85,7 +85,7 @@ Finished applications.
 
 ## Benchmark
 
-[bench/sgfxbench](bench/sgfxbench/) (SgfxBench) measures the 3D renderer on a board: triangle throughput, fill rate, setup and scan conversion rates, by kind of shading and by where the arena and the texture are. It runs on the CoreP4X, CoreS3, CYD and RP2350-Touch-LCD-2: `./run.sh bench sgfxbench cyd`. Its README has the results.
+[bench/sgfxbench](bench/sgfxbench/) (SgfxBench) measures the 3D renderer on a board: triangle throughput by the size of the triangles, fill rate, setup and scan conversion rates, by kind of shading and by where the arena and the texture are. It runs on the CoreP4X, CoreS3, CYD and RP2350-Touch-LCD-2: `./run.sh bench sgfxbench cyd`. Its README has the results.
 
 ## Tools
 

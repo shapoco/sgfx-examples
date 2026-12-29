@@ -25,6 +25,7 @@ void onAllCores(void (*fn)(int core)) {
 }
 void *allocSram(size_t bytes) { return std::aligned_alloc(64, (bytes + 63) & ~(size_t)63); }
 void *allocPsram(size_t bytes) { return allocSram(bytes); }
+void freeSram(void *p) { std::free(p); }
 bool hasPsram() { return true; }
 void *sramArena(size_t bytes) { return allocSram(bytes); }
 

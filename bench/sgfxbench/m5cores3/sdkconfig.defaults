@@ -26,8 +26,8 @@ CONFIG_COMPILER_OPTIMIZATION_PERF=y
 CONFIG_FREERTOS_HZ=1000
 
 # app::setup() and app::update() run on the main task (the scene is built
-# there)
-CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+# there). No larger than it needs: the meshes take what is left of the RAM.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
 
 # Both cores draw and neither yields for long, so the watchdog would fire on
 # whichever one the idle task never reaches.

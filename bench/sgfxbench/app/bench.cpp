@@ -43,7 +43,7 @@ constexpr float DISTANCE = 4.0f, FOV_Y = 1.0f;
 g3::Graphics3D g_gfx;
 int g_w = 0, g_h = 0;
 int g_cores = 1;
-size_t g_arenaBytes = 0;
+size_t g_arenaBytes[2] = {0, 0};
 void *g_arena[2] = {nullptr, nullptr};  // in SRAM, in PSRAM
 uint16_t *g_strip[2] = {nullptr, nullptr};
 uint16_t *g_small = nullptr;
@@ -51,12 +51,14 @@ uint16_t g_shades[COLORS + 1][SHADES];  // of the bricks and of the mortar, in
                                         // SRAM: read for every pixel
 g3::Texture g_texture[2];
 
-// The meshes: rebuilt for a condition, always in SRAM
+// The meshes: rebuilt for a condition and for a grid, always in SRAM
+int g_grid = MAIN;    // the grid they hold
+int g_gridCount = 0;  // those before it have room in the meshes
 g3::Vertex *g_gridVertices = nullptr;
-uint16_t *g_gridIndices = nullptr;
+uint16_t *g_gridIndices = nullptr;  // of one band: the others have the same
 g3::Vertex g_quadVertices[4];
 const uint16_t QUAD_INDICES[6] = {0, 1, 2, 2, 1, 3};
-g3::VertexBuffer g_gridBuffer, g_quadBuffer;
+g3::VertexBuffer g_gridBuffer[BANDS], g_quadBuffer;
 g3::Material g_material[BANDS];
 Condition g_condition = {};
 
@@ -199,12 +201,63 @@ void beginScene() {
   g_gfx.setPerspectiveProjection(FOV_Y, (float)g_w / (float)g_h, 1.0f, 10.0f);
 }
 
+enum class Record : uint8_t { FLAT, SMOOTH, TEXTURED };
+constexpr int RECORD_COUNT = 3;
+Record recordOf(Fill f) {
+  return f == Fill::FLAT ? Record::FLAT : f == Fill::GOURAUD ? Record::SMOOTH : Record::TEXTURED;
+}
+size_t g_recordBytes[RECORD_COUNT];  // of a triangle with its list entries
+
+// The arena a grid takes: the triangles, the state of the renderer (about
+// 6 KB), the span pools and the rows
+int spanCapacity(int grid) { return std::max(64, GRIDS[grid] * 3); }  // (a row has 2 per cell)
+size_t arenaBytes(int grid, Record record) {
+  return triangles(grid) * g_recordBytes[(int)record] + 6656 +
+         (size_t)g_cores * ((size_t)spanCapacity(grid) * sizeof(void *) * 6 + (size_t)g_h * 8);
+}
+bool gridFits(int grid) {
+  return grid < g_gridCount && arenaBytes(grid, recordOf(g_condition.fill)) <= g_arenaBytes[g_condition.psramArena];
+}
+
+// The renderer and the meshes for a grid
+bool setGrid(int grid) {
+  g_grid = grid;
+  g3::Config cfg = g3::defaultConfig((int16_t)g_w, (int16_t)g_h, g_arena[g_condition.psramArena],
+                                     g_arenaBytes[g_condition.psramArena]);
+  cfg.spanCapacity = spanCapacity(grid);
+  cfg.renderContexts = g_cores;
+  g_gfx.init(cfg);
+  if (!g_gfx.isInitialized()) return false;
+  // The grid leaves no gaps, and beside the narrow quad nothing may be spent
+  g_gfx.disableClear();
+  g_gfx.disableParallelLight();
+  g_gfx.disableEnvironmentLight();
+
+  const int cells = GRIDS[grid], stride = cells + 1;
+  const float size = g_condition.fill == Fill::TEX_SMALL ? SMALL_SIZE : LARGE_SIZE;
+  for (int k = 0; k < stride * stride; k++) {
+    g_gridVertices[k] = vertexAt((float)(k % stride) / cells, (float)(k / stride) / cells, size);
+  }
+  const int bandRows = cells / BANDS;
+  for (int i = 0; i < BANDS; i++) {
+    g_gridBuffer[i] = {(uint16_t)((bandRows + 1) * stride), g_gridVertices + i * bandRows * stride};
+  }
+  uint16_t *p = g_gridIndices;
+  for (int y = 0; y < bandRows; y++) {
+    for (int x = 0; x < cells; x++) {
+      const uint16_t a = (uint16_t)(y * stride + x), b = a + 1, c = a + stride, d = c + 1;
+      for (uint16_t i : {a, c, b, b, c, d}) *p++ = i;
+    }
+  }
+  return true;
+}
+
 void buildGrid() {
   beginScene();
-  constexpr int PER_BAND = TRIANGLES * 3 / BANDS;
+  const int perBand = triangles(g_grid) * 3 / BANDS;
   for (int i = 0; i < BANDS; i++) {
-    g_gfx.putPrimitive({g3::PrimitiveType::TRIANGLES, 0, (uint16_t)PER_BAND, &g_gridBuffer,
-                        g_gridIndices + i * PER_BAND, &g_material[i]});
+    g_gfx.putPrimitive({g3::PrimitiveType::TRIANGLES, 0, (uint16_t)perBand, &g_gridBuffer[i], g_gridIndices,
+                        &g_material[i]});
   }
   g_gfx.endScene();
   g_gfx.beginRender();
@@ -299,7 +352,7 @@ bool failed(const char *what, size_t bytes) {
 }  // namespace
 
 const char *fillName(Fill f) {
-  static const char *const NAMES[FILL_COUNT] = {"Flat", "Gouraud", "Span shader", "Texture S", "Texture L"};
+  static const char *const NAMES[FILL_COUNT] = {"Flat", "Gouraud", "Texture S", "Texture L", "Span shader"};
   return NAMES[(int)f];
 }
 
@@ -308,17 +361,47 @@ bool init(int width, int height) {
   g_h = height;
   g_cores = std::min(port::cores(), 2);
 
-  // The triangle buffer for the largest records and what goes with it: the
-  // state of the renderer (about 6 KB), the span pools and the rows
-  constexpr int SPANS = 64;
-  g_arenaBytes = TRIANGLES * (g_gfx.primitiveBytes(true, false, true) + 2 * (size_t)g_cores) + 8192 +
-                 (size_t)g_cores * (SPANS * sizeof(void *) * 6 + (size_t)height * 8);
-  g_arena[0] = port::sramArena(g_arenaBytes);
-  if (!g_arena[0]) return failed("SRAM for the arena", g_arenaBytes);
-  if (port::hasPsram()) {
-    g_arena[1] = port::allocPsram(g_arenaBytes);
-    if (!g_arena[1]) return failed("PSRAM for the arena", g_arenaBytes);
+  // The meshes and the arena in SRAM, before the smaller blocks. The finest
+  // grid does not fit into every board: the largest arena that does, but
+  // always one for the MAIN grid with the largest records.
+  for (int i = 0; i < RECORD_COUNT; i++) {
+    // (before init() primitiveBytes() counts the list of one core)
+    g_recordBytes[i] = g_gfx.primitiveBytes(true, i == (int)Record::SMOOTH, i == (int)Record::TEXTURED) +
+                       2 * (size_t)(g_cores - 1);
   }
+  struct Try {
+    int meshes, arena;
+    Record record;
+  };
+  constexpr int FINE = GRID_COUNT - 1;
+  static const Try TRIES[] = {{FINE, FINE, Record::TEXTURED},
+                              {FINE, FINE, Record::SMOOTH},
+                              {FINE, FINE, Record::FLAT},
+                              {FINE, MAIN, Record::TEXTURED},
+                              {MAIN, MAIN, Record::TEXTURED}};
+  for (const Try &t : TRIES) {
+    if (t.meshes == FINE && t.arena == MAIN && !port::hasPsram()) continue;  // nothing to use the fine mesh with
+    const size_t bytes = std::max(arenaBytes(t.arena, t.record), arenaBytes(MAIN, Record::TEXTURED));
+    const size_t cells = GRIDS[t.meshes];
+    g_arena[0] = port::sramArena(bytes);
+    g_gridVertices = (g3::Vertex *)port::allocSram((cells + 1) * (cells + 1) * sizeof(g3::Vertex));
+    g_gridIndices = (uint16_t *)port::allocSram(cells * cells * 6 / BANDS * sizeof(uint16_t));
+    if (g_arena[0] && g_gridVertices && g_gridIndices) {
+      g_arenaBytes[0] = bytes;
+      g_gridCount = t.meshes + 1;
+      break;
+    }
+    port::freeSram(g_gridIndices);
+    port::freeSram(g_gridVertices);
+    port::freeSram(g_arena[0]);
+  }
+  if (!g_gridCount) return failed("SRAM for the arena and the meshes", arenaBytes(MAIN, Record::TEXTURED));
+  if (port::hasPsram()) {
+    g_arenaBytes[1] = arenaBytes(FINE, Record::TEXTURED);
+    g_arena[1] = port::allocPsram(g_arenaBytes[1]);
+    if (!g_arena[1]) return failed("PSRAM for the arena", g_arenaBytes[1]);
+  }
+
   const size_t stripBytes = (size_t)width * STRIP_ROWS * 2;
   for (int i = 0; i < g_cores; i++) {
     if (!(g_strip[i] = (uint16_t *)port::allocSram(stripBytes))) return failed("SRAM for a strip", stripBytes);
@@ -335,22 +418,9 @@ bool init(int width, int height) {
   g_texture[0] = g2::makeTexture(g2::PixelFormat::RGB565_SWAPPED, SMALL_SIZE, SMALL_SIZE, g_small);
   g_texture[1] = g2::makeTexture(g2::PixelFormat::RGB565_SWAPPED, LARGE_SIZE, LARGE_SIZE, large);
 
-  constexpr size_t VERTEX_BYTES = (GRID + 1) * (GRID + 1) * sizeof(g3::Vertex);
-  constexpr size_t INDEX_BYTES = TRIANGLES * 3 * sizeof(uint16_t);
-  g_gridVertices = (g3::Vertex *)port::allocSram(VERTEX_BYTES);
-  g_gridIndices = (uint16_t *)port::allocSram(INDEX_BYTES);
-  if (!g_gridVertices || !g_gridIndices) return failed("SRAM for the mesh", VERTEX_BYTES + INDEX_BYTES);
-  uint16_t *p = g_gridIndices;
-  for (int y = 0; y < GRID; y++) {
-    for (int x = 0; x < GRID; x++) {
-      const uint16_t a = (uint16_t)(y * (GRID + 1) + x), b = a + 1, c = a + GRID + 1, d = c + 1;
-      for (uint16_t i : {a, c, b, b, c, d}) *p++ = i;
-    }
-  }
-
-  std::printf("bench: arena %u bytes: %p%s%p, strips %p %p, textures %p %p\n", (unsigned)g_arenaBytes, g_arena[0],
-              g_arena[1] ? " and in PSRAM " : ", no PSRAM ", g_arena[1], (void *)g_strip[0], (void *)g_strip[1],
-              (void *)g_small, (const void *)large);
+  std::printf("bench: arena in SRAM %u bytes: %p, in PSRAM %u: %p, strips %p %p, textures %p %p\n",
+              (unsigned)g_arenaBytes[0], g_arena[0], (unsigned)g_arenaBytes[1], g_arena[1], (void *)g_strip[0],
+              (void *)g_strip[1], (void *)g_small, (const void *)large);
   return true;
 }
 
@@ -360,21 +430,7 @@ Condition condition(int i) { return {(Fill)(i % FILL_COUNT), i >= FILL_COUNT}; }
 
 bool prepare(int i) {
   g_condition = condition(i);
-  g3::Config cfg = g3::defaultConfig((int16_t)g_w, (int16_t)g_h, g_arena[g_condition.psramArena], g_arenaBytes);
-  cfg.spanCapacity = 64;  // (a row has 32)
-  cfg.renderContexts = g_cores;
-  g_gfx.init(cfg);
-  if (!g_gfx.isInitialized()) return false;
-  // The grid leaves no gaps, and beside the narrow quad nothing may be spent
-  g_gfx.disableClear();
-  g_gfx.disableParallelLight();
-  g_gfx.disableEnvironmentLight();
-
-  const float size = g_condition.fill == Fill::TEX_SMALL ? SMALL_SIZE : LARGE_SIZE;
-  for (int k = 0; k < (GRID + 1) * (GRID + 1); k++) {
-    g_gridVertices[k] = vertexAt((float)(k % (GRID + 1)) / GRID, (float)(k / (GRID + 1)) / GRID, size);
-  }
-  g_gridBuffer = {(GRID + 1) * (GRID + 1), g_gridVertices};
+  if (!setGrid(MAIN)) return false;
   setMaterials(g_condition.fill, nullptr);
   buildGrid();
   return true;
@@ -415,15 +471,21 @@ void measure(int step, Result &r) {
       buildQuad(1.0f / NARROW);
       r.narrowUs = timeUs(renderScreen);
       break;
-    case 5:
-      r.frameUs = timeUs([] {
-        buildGrid();
-        g_nextRow.store(0);
-        port::onAllCores(renderShare);
-      });
-      r.done = true;
+    default: {
+      const int grid = step - 5;
+      if (gridFits(grid)) {
+        int spans, pixels;
+        r.ok &= setGrid(grid) && count(buildGrid, g_w, spans, pixels);
+        r.frameUs[grid] = timeUs([] {
+          buildGrid();
+          g_nextRow.store(0);
+          port::onAllCores(renderShare);
+        });
+      }
+      r.done = step == STEPS - 1;
+      if (g_grid != MAIN) setGrid(MAIN);
       break;
-    default: break;
+    }
   }
   buildGrid();
 }
