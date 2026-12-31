@@ -1,4 +1,4 @@
-# SgfxBench for the Cheap Yellow Display (ESP32-2432S028R). ESP-IDF 5.5.
+# SgfxBench for the Cheap Yellow Display (ESP32-2432S028R). ESP-IDF 6.1.
 #
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build
 #   ./run.sh [PORT]     # build and flash, with the partition of the texture

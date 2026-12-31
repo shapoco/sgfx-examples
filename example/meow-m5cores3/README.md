@@ -36,8 +36,8 @@ M5Stack CoreS3 で動かす小さなサンプルです。灰色の画面に子�
 ## 必要なもの
 
 - M5Stack CoreS3
-- ESP-IDF 5.5。環境変数 `IDF_ROOT` にインストール先 (`esp-idf/` を含むディレクトリ) を
-  指定します。既定は `${HOME}/esp/5.5/` です。
+- ESP-IDF 6.1。環境変数 `IDF_ROOT` にインストール先 (`esp-idf/` を含むディレクトリ) を
+  指定します。既定は `${HOME}/esp/6.1/` です。
 - ShapoGFX のクローン。環境変数 `SHAPOGFX_PATH` に指定します。既定は
   `${HOME}/sgfx/shapo-gfx/` です。
 

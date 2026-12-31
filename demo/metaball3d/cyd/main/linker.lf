@@ -1,11 +1,12 @@
-# What every pixel shares, the noise and the tables, in internal RAM. Flash is
-# read through a cache of 32 KB, two ways, per core: when a shader, the noise
-# and a table fall on the same lines of it, which any change of the program
-# can bring about, they push each other out at every pixel (in demo/shader3d a
-# frame took ten times as long). (The shaders themselves stay in flash: from RAM they are
-# a little slower, perhaps because of their constants, which lie in the code.)
+# The shaders, the noise and their tables, in internal RAM. Flash is read
+# through a cache of 32 KB, two ways, per core: when what every pixel needs
+# falls on the same lines of it, which any change of the program or of ESP-IDF
+# can bring about, it pushes itself out at every pixel. With the shaders in
+# flash a frame took twice as long after the move to ESP-IDF 6.1, and shifting
+# the program by 4 KB cured it. From RAM they are about 5 % slower than with
+# the luckiest layout in flash, but always the same. The RAM is that for code
+# only, which the heap for data does not get anyway.
 [mapping:metaball3d]
 archive: libmain.a
 entries:
-    materials:_ZNK10metaball3d5Field2atERKN7shapoco5gfx3d5vec3fERS3_ (noflash_text)
-    materials (noflash_data)
+    materials (noflash)

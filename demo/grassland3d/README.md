@@ -216,8 +216,8 @@ Everything needs `SHAPOGFX_PATH`, the path of a ShapoGFX checkout (1.32 or newer
 |---|---|---|
 | PC preview (PNG files) | `host/` | `./preview.sh -t 3 shot.png` (the options: [starter/common](../../starter/common/README.md)) |
 | Browser (WebAssembly) | `web/` | `make -C web` writes `docs/grassland3d/grassland3d.wasm`, the page of the live demo; `make -C web check` runs it in Node |
-| M5Stack CoreP4X | `m5corep4x/` | `./build.sh`, `./run.sh PORT`, `./monitor.sh PORT` (ESP-IDF 5.5) |
-| M5Stack CoreS3 | `m5cores3/` | `./build.sh`, `./run.sh PORT`, `./monitor.sh PORT` (ESP-IDF 5.5) |
+| M5Stack CoreP4X | `m5corep4x/` | `./build.sh`, `./run.sh PORT`, `./monitor.sh PORT` (ESP-IDF 6.1) |
+| M5Stack CoreS3 | `m5cores3/` | `./build.sh`, `./run.sh PORT`, `./monitor.sh PORT` (ESP-IDF 6.1) |
 
 The application is `app/` behind the interface of the [starters](../../starter/)
 (`app::setup()`, `update()`, `draw()` and the optional `app::hooks`); a target is a
@@ -255,8 +255,8 @@ out by SPI DMA at 40 MHz. The pool and the scene's state are in PSRAM; the two a
 buffers (`APP_CONFIG_RESERVED_BYTES`, `APP_CONFIG_RESERVED_BLOCKS`): after them the
 second one no longer fits in internal RAM, and in PSRAM it cost 1 to 2 fps. To leave
 room for the rest, FreeRTOS, the heap and the ring buffers run from flash and there is no
-separate DMA pool (`sdkconfig.defaults`; about 1 % of the frame rate): 40 KB of internal
-RAM are free when the frame loop starts, 27 KB of them in one piece. The terrain
+separate DMA pool (`sdkconfig.defaults`): 38 KB of internal RAM are free when the frame
+loop starts. The terrain
 has a quarter of the triangles (`GRASSLAND3D_TERRAIN_CELLS=8`): small ones cut the rows
 of the grass into short spans, whose preparation outweighed the marching. Measured on
 2026-12-25 (ShapoGFX 1.31.0) over one shot of each subject (`subject N`): 22 to 28 fps

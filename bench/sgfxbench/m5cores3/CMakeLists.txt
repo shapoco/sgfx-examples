@@ -1,4 +1,4 @@
-# SgfxBench for the M5Stack CoreS3. ESP-IDF 5.5.
+# SgfxBench for the M5Stack CoreS3. ESP-IDF 6.1.
 #
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build
 #   ./run.sh [PORT]     # build and flash, with the partition of the texture

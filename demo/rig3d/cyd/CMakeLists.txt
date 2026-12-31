@@ -1,5 +1,5 @@
 # rig3d for the Cheap Yellow Display (ESP32-2432S028R: ESP32, 4 MB flash,
-# no PSRAM, 320x240, resistive touch). ESP-IDF 5.5.
+# no PSRAM, 320x240, resistive touch). ESP-IDF 6.1.
 #
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build
 #   ./run.sh [PORT]     # build and flash (the CH340 is /dev/ttyUSB0 on most Linux machines)

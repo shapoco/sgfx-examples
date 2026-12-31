@@ -13,7 +13,7 @@ idf_component_register(
 
 # The code comes from flash through a cache of 32 KB that the two cores
 # share: the scanline loop of the renderer goes to internal RAM, and so do the
-# noise and the tables of the shaders (linker.lf, the same as the CYD's;
+# noise and the tables of the shaders (linker.lf;
 # 2 to 8% faster in demo/shader3d, which has the same noise).
 idf_component_get_property(SHAPOGFX_LIB shapo-gfx COMPONENT_LIB)
 target_compile_definitions(${SHAPOGFX_LIB} PRIVATE

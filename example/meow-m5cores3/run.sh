@@ -6,7 +6,7 @@
 # --slow で低速版、未指定または --fast で高速版 (build.sh と同じ)。
 # PORT を省略すると esptool が自動検出する。
 set -eu
-IDF_ROOT="${IDF_ROOT:-${HOME}/esp/5.5}"
+IDF_ROOT="${IDF_ROOT:-${HOME}/esp/6.1}"
 cd "$(dirname "$0")"
 
 MEOW_FAST=1

@@ -1,5 +1,5 @@
 # ShapoGFX starter for the M5Stack Tab5 (ESP32-P4, 1280x720 MIPI-DSI,
-# touch; the application draws 640x360). ESP-IDF 5.5. See README.md.
+# touch; the application draws 640x360). ESP-IDF 6.1. See README.md.
 #
 #   ./preview.sh        # the picture as a PNG file, on the PC
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build

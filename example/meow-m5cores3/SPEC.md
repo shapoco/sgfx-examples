@@ -10,8 +10,8 @@ ShapoGFX の 2D リグアニメーションの簡単なサンプル。
 ### プラットフォーム
 
 - M5Stack CoreS3
-- ESP-IDF 5.5
-    - 環境変数 `IDF_ROOT` でパスを指定。デフォルトは `${HOME}/esp/5.5/`
+- ESP-IDF 6.1
+    - 環境変数 `IDF_ROOT` でパスを指定。デフォルトは `${HOME}/esp/6.1/`
 - M5Unified/M5GFX : タッチ入力、ディスプレイへの転送、その他プラットフォーム依存の処理に使用
 - ShapoGFX : 2D リグアニメーションとフキダシの描画に使用
     - 環境変数 `SHAPOGFX_PATH` でパスを指定。デフォルトは `${HOME}/sgfx/shapo-gfx/`

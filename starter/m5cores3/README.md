@@ -1,7 +1,7 @@
 # ShapoGFX starter: M5Stack CoreS3
 
 A minimal [ShapoGFX](https://github.com/shapoco/shapo-gfx) application for the
-M5Stack CoreS3 (ESP32-S3, 320x240 SPI touch panel), ESP-IDF 5.5. Copy this
+M5Stack CoreS3 (ESP32-S3, 320x240 SPI touch panel), ESP-IDF 6.1. Copy this
 directory and write your application in `app/`.
 
 The sample application shows a turning cube and torus (3D) under a clock in outlined

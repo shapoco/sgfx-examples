@@ -95,7 +95,8 @@ pixel was drawn exactly once.
 
 ## Results
 
-ShapoGFX 1.36.2, measured on 2026-12-29. One run per board; repeated runs of a program
+ShapoGFX 1.36.2, measured on 2026-12-29 (the ESP32 boards with ESP-IDF 5.5.4; with 6.1.1
+the frame times are 1 to 7% shorter). One run per board; repeated runs of a program
 agree to about 1%, another build of it can differ by some percent more.
 
 The first three columns are the triangle throughput with 128, 512 and 2048 triangles per

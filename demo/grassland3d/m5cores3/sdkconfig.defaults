@@ -48,10 +48,8 @@ CONFIG_SHAPOGFX3D_SHADER=y
 # The two renderer arenas and the strip buffers take 233 KB of the internal
 # RAM, so its remainder has to stay large and in one piece (the stack of the
 # second drawing task needs 16 KB of it, or the board halts with "worker task
-# not created"): no separate pool of 32 KB for DMA, and what the system keeps
-# there by default goes to flash. That leaves some 22 KB more, for about 1 % of
-# the frame rate.
+# not created"): no separate pool of 32 KB for DMA, and the heap's functions
+# run from flash (as ESP-IDF 6 does with FreeRTOS and the ring buffers by
+# default).
 CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=0
-CONFIG_FREERTOS_PLACE_FUNCTIONS_INTO_FLASH=y
 CONFIG_HEAP_PLACE_FUNCTION_INTO_FLASH=y
-CONFIG_RINGBUF_PLACE_FUNCTIONS_INTO_FLASH=y

@@ -1,7 +1,7 @@
 # Working in this project (for coding agents)
 
 A ShapoGFX application for the **M5Stack CoreP4X** (ESP32-P4, 480x480 touch panel,
-32 MB PSRAM), ESP-IDF 5.5 (built and run with 5.5.4; see "ESP-IDF version" below). It started as a copy of `starter/m5corep4x` of
+32 MB PSRAM), ESP-IDF 6.1 (built and run with 6.1.1; see "ESP-IDF version" below). It started as a copy of `starter/m5corep4x` of
 [sgfx-examples](https://github.com/shapoco/sgfx-examples), whose sample application
 (a turning cube under a clock) is to be replaced. Once the project is something else,
 rewrite `README.md` and the first paragraph of this file to describe it.
@@ -141,12 +141,11 @@ custom shaders need `CONFIG_SHAPOGFX3D_SHADER=y` and `SHAPOGFX3D_SHADER` 1. Dele
 ## Things that go wrong on this board
 
 - **ESP-IDF version and chip revision.** This starter is built and run with ESP-IDF
-  5.5.4, which builds for ESP32-P4 revisions v3.1 and later by default
+  6.1.1, which builds for ESP32-P4 revisions v3.1 and later by default
   (`CONFIG_ESP32P4_REV_MIN_301` in the generated `sdkconfig`); the CoreP4X tested
-  here has revision v3.2 (`esptool.py chip_id` prints it). Reported with ESP-IDF
-  5.5.1: the assembler rejected ShapoGFX's PIE instructions, and the image, built
-  for revisions below v3, did not start: the screen stayed dark and the USB serial
-  port did not appear, so there is no log to read. Use 5.5.4, and check
+  here has revision v3.2 (`esptool chip-id` prints it). An image built for
+  revisions below v3 does not start on it: the screen stays dark and the USB serial
+  port does not appear, so there is no log to read. Check
   `grep ESP32P4_REV_MIN sdkconfig` when a board shows nothing after flashing.
 - **Internal RAM with a network.** The figures above are without one. Reported by an
   application with Ethernet, Wi-Fi through ESP-Hosted and TLS, two drawing cores and

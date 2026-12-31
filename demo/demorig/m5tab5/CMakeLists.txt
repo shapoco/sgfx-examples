@@ -1,4 +1,4 @@
-# demorig for the M5Stack Tab5 (ESP32-P4, 1280x720 MIPI-DSI, touch; the frame is 640x360). ESP-IDF 5.5.
+# demorig for the M5Stack Tab5 (ESP32-P4, 1280x720 MIPI-DSI, touch; the frame is 640x360). ESP-IDF 6.1.
 #
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build
 #   ./run.sh [PORT]     # build and flash

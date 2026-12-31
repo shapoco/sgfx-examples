@@ -1,6 +1,6 @@
-# Meow-M5Cores3: ShapoGFX の 2D リグアニメーションのサンプル (M5Stack CoreS3、ESP-IDF 5.5)。
+# Meow-M5Cores3: ShapoGFX の 2D リグアニメーションのサンプル (M5Stack CoreS3、ESP-IDF 6.1)。
 #
-#   ./build.sh [--slow]              # ビルド (ESP-IDF は $IDF_ROOT、既定 ~/esp/5.5)
+#   ./build.sh [--slow]              # ビルド (ESP-IDF は $IDF_ROOT、既定 ~/esp/6.1)
 #   ./run.sh [--slow] [PORT]         # ビルドして書き込み
 #   ./monitor.sh [PORT]              # シリアルログ (2 秒ごとにフレームレート)
 #

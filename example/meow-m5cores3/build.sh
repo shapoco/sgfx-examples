@@ -8,7 +8,7 @@
 # 版の指定は CMake のキャッシュに残るので、未指定のときも常に高速版を指定する
 # (--slow でビルドした後に引数なしで実行すれば高速版に戻る)。
 set -eu
-IDF_ROOT="${IDF_ROOT:-${HOME}/esp/5.5}"
+IDF_ROOT="${IDF_ROOT:-${HOME}/esp/6.1}"
 cd "$(dirname "$0")"
 
 MEOW_FAST=1

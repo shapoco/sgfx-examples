@@ -1,4 +1,4 @@
-# grassland3d for the M5Stack CoreS3 (ESP32-S3, 320x240 SPI panel, touch). ESP-IDF 5.5.
+# grassland3d for the M5Stack CoreS3 (ESP32-S3, 320x240 SPI panel, touch). ESP-IDF 6.1.
 #
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build
 #   ./run.sh [PORT]     # build and flash

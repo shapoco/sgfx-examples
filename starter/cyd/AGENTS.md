@@ -2,7 +2,7 @@
 
 A ShapoGFX application for the **Cheap Yellow Display** (ESP32-2432S028R:
 ESP32-WROOM-32E, 4 MB flash, **no PSRAM**, 320x240 SPI panel in landscape, resistive
-touch XPT2046), ESP-IDF 5.5. It started as a copy of `starter/cyd` of
+touch XPT2046), ESP-IDF 6.1 (built and run with 6.1.1). It started as a copy of `starter/cyd` of
 [sgfx-examples](https://github.com/shapoco/sgfx-examples), whose sample application
 (a turning cube under a clock) is to be replaced. Once the project is something else,
 rewrite `README.md` and the first paragraph of this file to describe it.

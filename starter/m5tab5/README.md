@@ -1,7 +1,7 @@
 # ShapoGFX starter: M5Stack Tab5
 
 A minimal [ShapoGFX](https://github.com/shapoco/shapo-gfx) application for the
-M5Stack Tab5 (ESP32-P4, 1280x720 MIPI-DSI touch panel), ESP-IDF 5.5. Copy this
+M5Stack Tab5 (ESP32-P4, 1280x720 MIPI-DSI touch panel), ESP-IDF 6.1. Copy this
 directory and write your application in `app/`.
 
 The application draws a frame of **640x360** pixels, which the board shows at twice

@@ -21,19 +21,18 @@ page). Copy the directory and write your application in its `app/`.
 
 | Starter | Board | Framework | Screen and input | Run on the board |
 |---|---|---|---|---|
-| [starter/m5corep4x](starter/m5corep4x/) | M5Stack CoreP4X (ESP32-P4) | ESP-IDF 5.5 | 480x480, touch | yes |
-| [starter/m5tab5](starter/m5tab5/) | M5Stack Tab5 (ESP32-P4) | ESP-IDF 5.5 | 640x360 scaled x2 to the 1280x720 panel, touch | built only |
-| [starter/m5cores3](starter/m5cores3/) | M5Stack CoreS3 (ESP32-S3) | ESP-IDF 5.5 | 320x240, touch | yes |
-| [starter/cyd](starter/cyd/) | Cheap Yellow Display, ESP32-2432S028R (ESP32) | ESP-IDF 5.5 | 320x240, resistive touch | built only |
+| [starter/m5corep4x](starter/m5corep4x/) | M5Stack CoreP4X (ESP32-P4) | ESP-IDF 6.1 | 480x480, touch | yes |
+| [starter/m5tab5](starter/m5tab5/) | M5Stack Tab5 (ESP32-P4) | ESP-IDF 6.1 | 640x360 scaled x2 to the 1280x720 panel, touch | built only |
+| [starter/m5cores3](starter/m5cores3/) | M5Stack CoreS3 (ESP32-S3) | ESP-IDF 6.1 | 320x240, touch | yes |
+| [starter/cyd](starter/cyd/) | Cheap Yellow Display, ESP32-2432S028R (ESP32) | ESP-IDF 6.1 | 320x240, resistive touch | built only |
 | [starter/rp2350-touch-lcd-2](starter/rp2350-touch-lcd-2/) | Waveshare RP2350-Touch-LCD-2 (RP2350) | Pico SDK | 320x240, touch | yes |
 | [starter/picosystem](starter/picosystem/) | Pimoroni PicoSystem (RP2040) | Pico SDK | 240x240, D-pad and four buttons | built only |
 
 All of them refer to the library through the environment variable `SHAPOGFX_PATH`,
 which points at a clone of https://github.com/shapoco/shapo-gfx (version 1.26 or
-newer). The ESP-IDF starters are built and run with ESP-IDF 5.5.4 (`IDF_PATH`); with
-5.5.1 the assembler was reported to reject the ESP32-P4's SIMD instructions that
-ShapoGFX uses, and an ESP32-P4 image built for chip revisions below v3 does not start
-on the CoreP4X.
+newer). The ESP-IDF starters are built and run with ESP-IDF 6.1.1 (`IDF_PATH`); ESP-IDF 5
+is no longer supported. An ESP32-P4 image built for chip revisions below v3 does not
+start on the CoreP4X.
 
 The preview on the PC shows the picture, not the board's limits: whether the buffers
 fit the internal RAM (next to a network stack, for instance), which memory a task's

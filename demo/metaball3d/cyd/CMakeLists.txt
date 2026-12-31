@@ -1,5 +1,5 @@
 # metaball3d for the Cheap Yellow Display (ESP32-2432S028R: ESP32, 4 MB flash,
-# no PSRAM, 240x320 upright, resistive touch). ESP-IDF 5.5.
+# no PSRAM, 240x320 upright, resistive touch). ESP-IDF 6.1.
 #
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build
 #   ./run.sh [PORT]     # build and flash (the CH340 is /dev/ttyUSB0 on most Linux machines)
@@ -12,8 +12,8 @@
 # the board layer and the entry point are those of the starter,
 # ../../../starter/cyd/ (components/board/, main/main.cpp), used in place.
 # What this directory adds: config.hpp (the demo's choices for this board),
-# sdkconfig.defaults and main/linker.lf (the noise and the tables of the
-# shaders in internal RAM; the renderer is in IRAM by the board component's
+# sdkconfig.defaults and main/linker.lf (the shaders, their noise and
+# their tables in internal RAM; the renderer is in IRAM by the board component's
 # fragment).
 
 cmake_minimum_required(VERSION 3.16)

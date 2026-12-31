@@ -1,5 +1,5 @@
-# What every pixel shares, the noise and the tables, in internal RAM, as on
-# the CYD (../../cyd/main/linker.lf): the code and the constants come from
+# What every pixel shares, the noise and the tables, in internal RAM (on
+# the CYD the shaders too: ../../cyd/main/linker.lf): the code and the constants come from
 # flash through a cache of 32 KB that both cores share, and the noise and the
 # tables would take their turns in it with the shaders at every pixel.
 # (Measured in demo/shader3d, which has the same noise: 2 to 8% faster.)

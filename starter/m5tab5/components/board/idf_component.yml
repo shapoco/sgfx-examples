@@ -1,9 +1,9 @@
 dependencies:
   # Pinned exact, not a caret range: panel_ppa.cpp reaches into M5GFX's
   # Panel_DSI header (not re-exported by M5GFX.h) for the panel framebuffer.
-  # These are the versions ShapoGFX's example/m5tab5/demorig (the origin of
-  # the Tab5 output) runs with. Bump deliberately and re-check those
-  # internals.
-  m5stack/m5gfx: "0.2.25"
-  m5stack/m5unified: "0.2.18"
-  idf: ">=5.5"
+  # M5Unified 0.2.18, which this starter used before, does not build with
+  # ESP-IDF 6.1; these versions are built but not yet run on a Tab5. Bump
+  # deliberately and re-check those internals.
+  m5stack/m5gfx: "0.3.3"
+  m5stack/m5unified: "0.3.3"
+  idf: ">=6.1"

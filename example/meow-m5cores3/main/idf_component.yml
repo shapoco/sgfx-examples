@@ -3,4 +3,4 @@ dependencies:
   # フレームバッファを送り出す SPI バス (setWindow / writePixelsDMA / waitDMA)。
   m5stack/m5gfx: "^0.2.25"
   m5stack/m5unified: "^0.2.18"
-  idf: ">=5.5"
+  idf: ">=6.1"

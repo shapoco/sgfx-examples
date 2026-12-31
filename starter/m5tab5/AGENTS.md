@@ -1,8 +1,7 @@
 # Working in this project (for coding agents)
 
 A ShapoGFX application for the **M5Stack Tab5** (ESP32-P4, 1280x720 touch panel,
-PSRAM), ESP-IDF 5.5 (built with 5.5.4; 5.5.1 was reported to reject the ESP32-P4
-instructions ShapoGFX uses). It started as a copy of `starter/m5tab5` of
+PSRAM), ESP-IDF 6.1 (built with 6.1.1, not run on a Tab5 with it yet). It started as a copy of `starter/m5tab5` of
 [sgfx-examples](https://github.com/shapoco/sgfx-examples), whose sample application
 (a turning cube under a clock) is to be replaced. Once the project is something else,
 rewrite `README.md` and the first paragraph of this file to describe it.

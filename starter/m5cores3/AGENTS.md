@@ -1,7 +1,7 @@
 # Working in this project (for coding agents)
 
 A ShapoGFX application for the **M5Stack CoreS3** (ESP32-S3, 320x240 touch panel on
-SPI, 8 MB PSRAM), ESP-IDF 5.5 (built and run with 5.5.4). It started as a copy of `starter/m5cores3` of
+SPI, 8 MB PSRAM), ESP-IDF 6.1 (built and run with 6.1.1). It started as a copy of `starter/m5cores3` of
 [sgfx-examples](https://github.com/shapoco/sgfx-examples), whose sample application
 (a turning cube under a clock) is to be replaced. Once the project is something else,
 rewrite `README.md` and the first paragraph of this file to describe it.

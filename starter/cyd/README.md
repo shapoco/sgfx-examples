@@ -2,7 +2,7 @@
 
 A minimal [ShapoGFX](https://github.com/shapoco/shapo-gfx) application for the
 Cheap Yellow Display (ESP32-2432S028R: ESP32-WROOM-32E without PSRAM, 320x240 SPI
-panel in landscape, resistive touch XPT2046), ESP-IDF 5.5. Copy this directory and
+panel in landscape, resistive touch XPT2046), ESP-IDF 6.1. Copy this directory and
 write your application in `app/`.
 
 The sample application shows a turning cube and torus (3D) under a clock in outlined

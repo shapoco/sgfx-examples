@@ -10,12 +10,9 @@ if(NOT EXISTS ${SHAPOGFX_ROOT}/include/shapoco/gfx2d/graphics2d.hpp)
         "ShapoGFX not found at ${SHAPOGFX_ROOT}: set SHAPOGFX_PATH to the clone of https://github.com/shapoco/shapo-gfx")
 endif()
 
+file(GLOB SHAPOGFX_SRCS "${SHAPOGFX_ROOT}/src/gfx2d/*.cpp")
 idf_component_register(
-    SRCS
-        "${SHAPOGFX_ROOT}/src/gfx2d/graphics2d.cpp"
-        "${SHAPOGFX_ROOT}/src/gfx2d/images.cpp"
-        "${SHAPOGFX_ROOT}/src/gfx2d/rig.cpp"
-        "${SHAPOGFX_ROOT}/src/gfx2d/shapes.cpp"
+    SRCS ${SHAPOGFX_SRCS}
     INCLUDE_DIRS "${SHAPOGFX_ROOT}/include"
 )
 
