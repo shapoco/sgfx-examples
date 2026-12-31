@@ -253,7 +253,10 @@ out by SPI DMA at 40 MHz. The pool and the scene's state are in PSRAM; the two a
 (96 KB each), the shader of the grass and the rasterization side of the renderer
 (`SHAPOGFX3D_HOT_ATTR`) are in internal RAM. The arenas are taken before the strip
 buffers (`APP_CONFIG_RESERVED_BYTES`, `APP_CONFIG_RESERVED_BLOCKS`): after them the
-second one no longer fits in internal RAM, and in PSRAM it cost 1 to 2 fps. The terrain
+second one no longer fits in internal RAM, and in PSRAM it cost 1 to 2 fps. To leave
+room for the rest, FreeRTOS, the heap and the ring buffers run from flash and there is no
+separate DMA pool (`sdkconfig.defaults`; about 1 % of the frame rate): 40 KB of internal
+RAM are free when the frame loop starts, 27 KB of them in one piece. The terrain
 has a quarter of the triangles (`GRASSLAND3D_TERRAIN_CELLS=8`): small ones cut the rows
 of the grass into short spans, whose preparation outweighed the marching. Measured on
 2026-12-25 (ShapoGFX 1.31.0) over one shot of each subject (`subject N`): 22 to 28 fps
