@@ -184,6 +184,18 @@ custom shaders need `CONFIG_SHAPOGFX3D_SHADER=y` and `SHAPOGFX3D_SHADER` 1. Dele
   task of your own that draws: create it with a stack in PSRAM, which works for drawing
   (checked on this board), or add `CONFIG_ESP_SYSTEM_ALLOW_RTC_FAST_MEM_AS_HEAP=n` to
   `sdkconfig.defaults`.
+- **`platform::alloc()` does not use the LP SRAM** for the same reason and because it is
+  slow: 16 KB read at random took about 215 cycles per byte there, 9 in the internal SRAM
+  and 9 in PSRAM (it fits in the data cache). What no longer fits in the SRAM goes to
+  PSRAM, and the log says so. `heap_caps_malloc(MALLOC_CAP_INTERNAL)` of your own may
+  still return it: check with `esp_ptr_in_dram()`.
+- **`Store access fault` or `Load access fault` at a valid address**, mostly before
+  `app_main()` and right after flashing, coming and going with unrelated changes: a
+  hardware fault of the ESP32-P4 that ESP-IDF 6.1.1 runs into
+  ([esp-idf issue 19369](https://github.com/espressif/esp-idf/issues/19369)).
+  `fixCacheArbitration()` in `components/board/board.cpp` avoids it (one application on
+  this board: 23 panics in 200 boots without, 0 in 200 with it; 1 to 2% fewer frames per
+  second). Keep it in a board component of your own, until ESP-IDF has its fix.
 - **Network:** the ESP32-P4 has no radio. The CoreP4X has Ethernet on board; Wi-Fi
   exists only with the optional Stamp-AddOn C6 module (sold separately, on SDIO),
   through `esp_wifi_remote` / `esp_hosted`. Ask which one the user has; default to

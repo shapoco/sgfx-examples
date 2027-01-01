@@ -197,6 +197,10 @@ custom shaders need `CONFIG_SHAPOGFX3D_SHADER=y` and `SHAPOGFX3D_SHADER` 1. Dele
   internal SRAM for that reason. A task of your own that draws: create it with a stack
   in PSRAM, which works for drawing (checked on a CoreP4X), or add
   `CONFIG_ESP_SYSTEM_ALLOW_RTC_FAST_MEM_AS_HEAP=n` to `sdkconfig.defaults`.
+- **`platform::alloc()` does not use the LP SRAM** for the same reason and because it is
+  slow (measured on a CoreP4X: 16 KB read at random took about 215 cycles per byte
+  there, 9 in the internal SRAM and 9 in PSRAM, where it fits in the data cache). What no
+  longer fits in the SRAM goes to PSRAM, and the log says so.
 - **Do not draw with `M5.Display`** once the frame loop runs: the panel belongs to the
   board component. Everything on screen goes through `app::draw()`.
 - **The watchdog is off** and `update()` / `draw()` run on core 0 (and core 1 with two

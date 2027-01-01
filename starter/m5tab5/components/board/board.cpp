@@ -7,6 +7,7 @@
 #include <driver/usb_serial_jtag.h>
 #include <driver/usb_serial_jtag_vfs.h>
 #include <esp_heap_caps.h>
+#include <esp_memory_utils.h>
 #include <esp_timer.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
@@ -157,6 +158,12 @@ void *alloc(size_t bytes, bool internal) {
   for (int i = 0; i < 2 && !p; i++, internal = !internal) {
     p = heap_caps_aligned_alloc(
         16, bytes, (internal ? MALLOC_CAP_INTERNAL : MALLOC_CAP_SPIRAM) | MALLOC_CAP_8BIT);
+    // When the SRAM is used up, ESP-IDF hands out the LP SRAM as internal RAM:
+    // over 20 times slower to read than the SRAM or cached PSRAM
+    if (p && internal && !esp_ptr_in_dram(p)) {
+      heap_caps_free(p);
+      p = nullptr;
+    }
     if (p) {
       std::printf("board: %u bytes in %s\n", (unsigned)bytes, internal ? "internal RAM" : "PSRAM");
     }
