@@ -4,7 +4,7 @@ Live: <https://shapoco.github.io/sgfx-examples/metaball3d/>
 
 Eight metaballs that gather loosely before a checkerboard and flow together, made into
 triangles anew in every frame by `Graphics3D::putMetaballs()` (see
-[Metaballs](https://shapoco.github.io/shapo-gfx/ref/gfx3d/shapes.html) in the manual).
+[Metaballs](https://shapoco.github.io/shapo-gfx/ug/en/gfx3d/shapes.html) in the user guide).
 Their radii differ a little (0.20 to 0.36), their strengths are all the same.
 
 The screen is used in landscape: four sliders on the left, the discs of the materials and

@@ -55,7 +55,7 @@ what was allocated where and how much internal RAM is left.
   icons, translucent boxes) into an off-screen `ARGB4444` surface when it changes,
   then `drawImage()` that in `draw()`. Clear such a surface to the panel's color with
   alpha 0, not to `TRANSPARENT`, or its translucent parts come out darkened
-  (`$SHAPOGFX_PATH/docsrc/gfx2d/surface.rst`, "Caching a translucent overlay").
+  (`$SHAPOGFX_PATH/docsrc/en/gfx2d/surface.rst`, "Caching a translucent overlay").
 - No `malloc` / `new` per frame. Take memory once in `app::setup()` with
   `platform::alloc()`: `Memory::FAST` for renderer arenas, `Memory::LARGE` for big
   buffers (off-screen surfaces, decoded pictures).

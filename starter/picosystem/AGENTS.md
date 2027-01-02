@@ -63,7 +63,7 @@ runs from flash and what from RAM. After the first run on the board read the log
   icons, translucent boxes) into an off-screen `ARGB4444` surface when it changes,
   then `drawImage()` that in `draw()`. Clear such a surface to the panel's color with
   alpha 0, not to `TRANSPARENT`, or its translucent parts come out darkened
-  (`$SHAPOGFX_PATH/docsrc/gfx2d/surface.rst`, "Caching a translucent overlay").
+  (`$SHAPOGFX_PATH/docsrc/en/gfx2d/surface.rst`, "Caching a translucent overlay").
 - No `malloc` / `new` per frame. Take memory once in `app::setup()` with
   `platform::alloc()`. This board has one kind of RAM: `Memory::FAST` and
   `Memory::LARGE` come from the same heap, and there is no PSRAM for big buffers.
@@ -152,7 +152,7 @@ Options are set in two places that must agree: `CMakeLists.txt` (board) and
 `host/CMakeLists.txt` (preview), both as
 `set(SHAPOGFX... 1 CACHE STRING "" FORCE)` before `add_subdirectory` (the names are in
 `$SHAPOGFX_PATH/CMakeLists.txt` and in "Compile-time options" of
-`$SHAPOGFX_PATH/docsrc/intro/getting_started.rst`). For example, custom shaders need
+`$SHAPOGFX_PATH/docsrc/en/intro/getting_started.rst`). For example, custom shaders need
 `set(SHAPOGFX3D_SHADER 1 CACHE STRING "" FORCE)` in both. Never pass `-D` through
 `CMAKE_CXX_FLAGS`: on the Pico SDK that replaces the CPU flags. Delete `build/` and
 `build_host/` if a changed option does not seem to arrive.
@@ -163,7 +163,7 @@ triangle records, so the arena holds more) and `SHAPOGFX2D_FIXED_POINT=1` (the s
 transformed images in integers; the library's default without an FPU, written out for
 the preview). The API stays float; only the numbers of a
 custom vertex shader become `scalar` (16.16 fixed point, see
-`$SHAPOGFX_PATH/docsrc/gfx3d/shader.rst`).
+`$SHAPOGFX_PATH/docsrc/en/gfx3d/shader.rst`).
 
 ## Things that go wrong on this board
 
@@ -205,6 +205,6 @@ custom vertex shader become `scalar` (16.16 fixed point, see
 - **Code and data in flash go through a 16 KB cache** shared by both cores. The 3D
   renderer's code is in RAM for that reason. Textures in flash compete with code for
   that cache: copy small ones that are used a lot to RAM in `setup()`.
-  `$SHAPOGFX_PATH/docsrc/performance_tuning.rst` has the measurements.
+  `$SHAPOGFX_PATH/docsrc/en/performance_tuning.rst` has the measurements.
 - **The backlight is at the PicoSystem SDK's default level** (75 of 100, on 45% of the
   time): fully on, black is visibly grey. `./build.sh -DBOARD_BACKLIGHT=100` changes it.

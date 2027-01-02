@@ -18,7 +18,7 @@ Left alone for 10 seconds, the cat wanders about by itself, to places it can go
 straight to.
 
 See [3D skeletal animation](https://github.com/shapoco/shapo-gfx/blob/main/spec/13_3d_skeletal_animation.md)
-in the specification of ShapoGFX and the [manual page](https://shapoco.github.io/shapo-gfx/ref/gfx3d/rig.html).
+in the specification of ShapoGFX and the [user guide](https://shapoco.github.io/shapo-gfx/ug/en/gfx3d/rig.html).
 
 How it is made:
 

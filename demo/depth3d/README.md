@@ -30,7 +30,7 @@ See [Fog](https://github.com/shapoco/shapo-gfx/blob/main/spec/09_scene_construct
 [reading them in shaders](https://github.com/shapoco/shapo-gfx/blob/main/spec/10_custom_shaders.md#fog-and-depth-maps) and
 [Depth output](https://github.com/shapoco/shapo-gfx/blob/main/spec/12_rendering_pipeline.md#depth-output-shapogfx3d_depth_output) and
 [Depth of field](https://github.com/shapoco/shapo-gfx/blob/main/spec/12_rendering_pipeline.md#depth-of-field-depthoffield)
-in the specification of ShapoGFX, and the [manual page](https://shapoco.github.io/shapo-gfx/ref/gfx3d/depth.html).
+in the specification of ShapoGFX, and the [user guide](https://shapoco.github.io/shapo-gfx/ug/en/gfx3d/depth.html).
 
 The scene is built for any screen: 46 degrees from the top to the bottom of a wide one,
 the same width on a narrow one, which shows more sky (the CoreP4X uses its whole square

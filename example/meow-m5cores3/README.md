@@ -75,4 +75,4 @@ python3 -m pip install -r ${SHAPOGFX_PATH}/bin/requirements.txt
 ./gen_kitty.sh
 ```
 
-オプションの意味は ShapoGFX のマニュアル (`docsrc/tools/dbones2cpp.rst`) を参照してください。
+オプションの意味は ShapoGFX のユーザーガイド (`docsrc/ja/tools/dbones2cpp.rst`) を参照してください。
